@@ -8,7 +8,7 @@
 <style>
   /* Paper ground, Georgia headings and step-card shell match Grammar Hub /
      Bone Sparrow / Paragraph Builder so the suite reads as one. The accent
-     shifts to indigo — this is the night unit. */
+     shifts to indigo: this is the night unit. */
   :root{
     --bg:#f4efe6; --paper:#fbf7ee; --band:#f5f0e6; --ink:#1f1f1f; --muted:#6b6256;
     --line:#d8cfbb; --line-soft:#e8e0cd;
@@ -309,8 +309,8 @@
   <div class="steps" id="home-steps"></div>
   <p class="muted" style="text-align:center;max-width:640px;margin:0 auto">
     Your <b>first attempt</b> at every question is what goes on your report. Get a briefing question wrong and you are
-    sent back to that slide before you can try again. Wrong answers keep coming back until you've mastered them —
-    but the report remembers the first try.
+    sent back to that slide before you can try again. Wrong answers keep coming back until you get them right,
+    but the report keeps the first try.
   </p>
   <div class="nextrow noprint" style="justify-content:center">
     <button class="linkbtn" id="resetAllBtn" type="button">start over (clears everything)</button>
@@ -319,17 +319,17 @@
   <div class="vc">
     <div class="hd">Victorian Curriculum F–10 Version 2.0 · alignment</div>
     <ul>
-      <li><b>Health and Physical Education, Levels 9–10</b> — students <em>access, synthesise and apply health
+      <li><b>Health and Physical Education, Levels 9–10</b>: students <em>access, synthesise and apply health
         information from credible sources to propose and justify responses to situations in the home, in the school
         and the community</em>, and <em>apply health and physical activity information to devise and implement
         personalised plans for maintaining healthy and active habits</em>.</li>
-      <li><b>Personal and Social Capability, Levels 9–10</b> — students <em>develop criteria to appraise personal
+      <li><b>Personal and Social Capability, Levels 9–10</b>: students <em>develop criteria to appraise personal
         qualities and use these to design strategies to plan for the future or address a challenge</em>.</li>
-      <li><b>Critical and Creative Thinking</b> — the source-evaluation questions in Step 5 ask students to judge
+      <li><b>Critical and Creative Thinking</b>: the source-evaluation questions in Step 5 ask students to judge
         the reliability of a health claim and to separate correlation from causation.</li>
     </ul>
     <p class="muted" style="margin-top:8px">Descriptor wording is quoted from VCAA. Confirm the current alphanumeric
-      codes against <b>victoriancurriculum.vcaa.vic.edu.au</b> before pasting into a planning document — codes changed
+      codes against <b>victoriancurriculum.vcaa.vic.edu.au</b> before pasting into a planning document. Codes changed
       between Version 1.0 and Version 2.0.</p>
   </div>
 </div>
@@ -415,23 +415,23 @@
 <script>
 "use strict";
 /* ============================================================
-   SLEEP LAB — Work & Life Education, Session 5 (Year 10)
+   SLEEP LAB: Work & Life Education, Session 5 (Year 10)
    Standalone. Nothing leaves the browser.
 
-   STEP 1 · WORD LIST — ten words frontloaded with their morphemes.
-   STEP 2 · THE BRIEFING — nine slides (teacher-led, Present mode
+   STEP 1 · WORD LIST: ten words with their morphemes.
+   STEP 2 · THE BRIEFING: nine slides (teacher-led, Present mode
      scales them for the projector), then a checkpoint question per
      slide. A wrong answer SENDS THE STUDENT BACK to that slide with
      a forced re-read dwell, and the question re-queues at the back.
      First attempts are what the report records.
    STEP 3 · WORD BUILDERS: two boards of five words, one shared bank
      of morphemes grouped and coloured by type, with near-miss decoys.
-   STEP 4 · FIND YOUR TARGET — work back from wake time through
+   STEP 4 · FIND YOUR TARGET: work back from wake time through
      sleep latency to lights-out, and project the week's sleep debt.
-   STEP 5 · SLEEP AUDIT — two harder sections (reading the evidence,
+   STEP 5 · SLEEP AUDIT: two harder sections (reading the evidence,
      applying it). Under 80% first-attempt on a section = reteach
      plus a fresh parallel set.
-   REPORT — name, student ID, print to PDF, and the seven-night
+   REPORT: name, student ID, print to PDF, and the seven-night
      PAPER sleep diary that runs for the coming week.
    ============================================================ */
 
@@ -441,12 +441,12 @@ const WORDS = [
     meaning:"Following a cycle of roughly 24 hours.",
     tiles:[["circa-","around, about"],["di","day (Latin dies)"],["-an","relating to"]],
     decoys:[["circum-","all the way round"],["-ary","connected with"]],
-    note:"Literally <b>around a day</b>. The point of the word is <i>around</i> — the human body clock free-runs slightly longer than 24 hours, which is why it needs a daily reset from light." },
+    note:"Literally <b>around a day</b>. The point of the word is <i>around</i>. The human body clock runs a little longer than 24 hours, so it needs resetting by light every day." },
   { w:"Homeostasis", pos:"noun",
     meaning:"The body's process of pushing itself back to a steady internal state.",
     tiles:[["homeo-","same, steady"],["stasis","standing, staying"]],
     decoys:[["hetero-","different"],["-ism","system or belief"]],
-    note:"Sleep pressure is <b>homeostatic</b>: the longer you stay awake, the harder your body pushes you toward sleep. <i>Hetero-</i> would mean the opposite — different, not same." },
+    note:"Sleep pressure is <b>homeostatic</b>: the longer you stay awake, the harder your body pushes you toward sleep. <i>Hetero-</i> would mean the opposite: different, not same." },
   { w:"Adolescence", pos:"noun",
     meaning:"The stage of growing from a child into an adult.",
     tiles:[["ad-","toward"],["olesc","growing"],["-ence","state or stage"]],
@@ -456,7 +456,7 @@ const WORDS = [
     meaning:"Ongoing difficulty falling asleep or staying asleep.",
     tiles:[["in-","not"],["somn","sleep"],["-ia","medical condition"]],
     decoys:[["hyper-","over, too much"],["somat","body"]],
-    note:"<i>In-</i> = not. Change one morpheme and you get the opposite condition: <b>hypersomnia</b> is sleeping too much. <i>Somat</i> is a different root altogether — it gives <b>somatic</b>, meaning of the body." },
+    note:"<i>In-</i> = not. Change one morpheme and you get the opposite condition: <b>hypersomnia</b> is sleeping too much. <i>Somat</i> is a different root. It gives <b>somatic</b>, meaning of the body." },
   { w:"Latency", pos:"noun",
     meaning:"A delay before something happens. Sleep latency is how long it takes you to fall asleep.",
     tiles:[["lat","to lie hidden"],["-ency","state of"]],
@@ -466,9 +466,9 @@ const WORDS = [
     meaning:"The process of making something firm, solid and lasting.",
     tiles:[["con-","together"],["solid","firm, whole"],["-ation","process of"]],
     decoys:[["dis-","apart"],["-ary","relating to"]],
-    note:"<b>Memory consolidation</b> is the job sleep does on the day's learning — pulling loose fragments together and making them solid. <i>Dis-</i> would give the reverse: pulling apart." },
+    note:"<b>Memory consolidation</b> is the job sleep does on the day's learning: it pulls loose pieces together and makes them solid. <i>Dis-</i> would give the reverse: pulling apart." },
   { w:"Chronotype", pos:"noun",
-    meaning:"Your natural timing preference — early lark, night owl, or somewhere between.",
+    meaning:"Your natural sleep timing: early bird, night owl, or somewhere between.",
     tiles:[["chrono","time"],["type","stamp, kind"]],
     decoys:[["chromo","colour"],["-ology","the study of"]],
     note:"A <b>type</b> defined by <b>time</b>. The decoy is a real trap: <i>chromo</i> gives <b>chromotype</b>, about colour. One letter, a completely different word." },
@@ -476,29 +476,29 @@ const WORDS = [
     meaning:"Having something taken away that you need.",
     tiles:[["de-","away from"],["priv","one's own"],["-ation","process of"]],
     decoys:[["pre-","before"],["-ative","tending to"]],
-    note:"Literally <b>the process of having what is yours taken away</b>. The root <i>priv</i> also gives private, privacy and privilege — all about what belongs to you." },
+    note:"Literally <b>the process of having what is yours taken away</b>. The root <i>priv</i> also gives private, privacy and privilege. All are about what belongs to you." },
   { w:"Synchronise", pos:"verb",
     meaning:"To make two or more things run on the same timing.",
     tiles:[["syn-","together"],["chron","time"],["-ise","to make"]],
     decoys:[["sym-","together (only before b, m, p)"],["-ist","a person who"]],
-    note:"To <b>make times run together</b>. <i>Syn-</i> only becomes <i>sym-</i> in front of b, m or p — symphony, sympathy, symbol. Not in front of <i>chron</i>." },
+    note:"To <b>make times run together</b>. <i>Syn-</i> only becomes <i>sym-</i> in front of b, m or p: symphony, sympathy, symbol. Not in front of <i>chron</i>." },
   { w:"Restorative", pos:"adjective",
     meaning:"Having the power to build something back up again.",
     tiles:[["re-","again"],["stor","to stand up, set up"],["-ative","having the power to"]],
     decoys:[["retro-","backwards"],["-ory","a place for"]],
-    note:"Sleep is <b>restorative</b> — it sets you up again. <i>Retro-</i> means backwards, not again; <i>-ory</i> would name a place, as in dormitory (a place for sleeping, from <i>dorm</i>)." }
+    note:"Sleep is <b>restorative</b>: it sets you up again. <i>Retro-</i> means backwards, not again; <i>-ory</i> would name a place, as in dormitory (a place for sleeping, from <i>dorm</i>)." }
 ];
 
 /* ================= SLIDES + CHECKPOINTS ================= */
 const SLIDES = [
   { id:"s1", title:"Two processes, not one",
-    lead:"Whether you feel sleepy right now is the result of two systems running at the same time — and they can disagree.",
+    lead:"Whether you feel sleepy right now is the result of two systems running at the same time, and they can disagree.",
     pts:[
-      ["S","<b>Process S — sleep pressure.</b> A chemical called adenosine builds in the brain the entire time you are awake. The longer you are up, the heavier the pressure. Sleep clears it."],
-      ["C","<b>Process C — the circadian alerting signal.</b> Your body clock actively pushes alertness <i>up</i> at certain times of day, independent of how long you've been awake."]
+      ["S","<b>Process S: sleep pressure.</b> A chemical called adenosine builds in the brain the entire time you are awake. The longer you are up, the heavier the pressure. Sleep clears it."],
+      ["C","<b>Process C: the circadian alerting signal.</b> Your body clock actively pushes alertness <i>up</i> at certain times of day, independent of how long you've been awake."]
     ],
-    pull:{ lbl:"Why this matters", t:"At about 9–10pm your sleep pressure is already high — but the circadian alerting signal is near its evening peak and masks it. That is the “second wind”. It is not evidence that you don't need sleep." },
-    src:"Two-process model of sleep regulation (Borbély) — the standard framework in sleep science.",
+    pull:{ lbl:"Why this matters", t:"At about 9–10pm your sleep pressure is already high, but the circadian alerting signal is near its evening peak and masks it. That is the “second wind”. It is not evidence that you don't need sleep." },
+    src:"Two-process model of sleep regulation (Borbély), the standard framework in sleep science.",
     q:{ kind:"mcq",
         q:"You have been awake since 6.30am. At 10.30pm you suddenly feel wide awake and start a new task. Using the two-process model, what is the best explanation?",
         opts:[
@@ -508,13 +508,13 @@ const SLIDES = [
           "The task is interesting, so Process S has been switched off."
         ],
         a:1,
-        explain:"Sleep pressure has been building for 16 hours and has <b>not</b> dropped — it is being <i>masked</i> by the circadian alerting signal, which peaks late in the evening. Nothing has reduced your need for sleep; you have simply stopped feeling it." } },
+        explain:"Sleep pressure has been building for 16 hours and has <b>not</b> dropped. It is being <i>masked</i> by the circadian alerting signal, which peaks late in the evening. Nothing has reduced your need for sleep; you have simply stopped feeling it." } },
 
   { id:"s2", title:"A night has a shape",
     lead:"Sleep is not eight flat hours of the same thing. You cycle roughly every 90 minutes, and the two kinds of sleep are unevenly spread across the night.",
     pts:[
-      ["1","<b>Deep sleep (slow-wave)</b> is front-loaded — most of it happens in the first half of the night."],
-      ["2","<b>REM sleep</b> is back-loaded — the REM periods get longer and longer toward morning."],
+      ["1","<b>Deep sleep (slow-wave)</b> is front-loaded: most of it happens in the first half of the night."],
+      ["2","<b>REM sleep</b> is back-loaded: the REM periods get longer and longer toward morning."],
       ["3","A full night is about <b>4 to 6 cycles</b>. Cutting the night short does not shave a little off everything equally."]
     ],
     pull:{ lbl:"The consequence", t:"Going to bed at your usual time but getting up two hours early does not cost you “two hours of sleep” evenly. It removes the part of the night that is almost entirely REM." },
@@ -523,7 +523,7 @@ const SLIDES = [
         q:"Two students both go to bed at 11pm. Ana wakes at 7am. Beau sets an alarm for 5am to finish an assignment. Compared with Ana, what has Beau <i>disproportionately</i> lost?",
         opts:[
           "Deep slow-wave sleep, because that is what the last two hours contain.",
-          "Nothing in particular — he has lost 25% of every stage evenly.",
+          "Nothing in particular. He has lost 25% of every stage evenly.",
           "REM sleep, because REM periods are longest in the final hours of the night.",
           "Stage 1 light sleep, because that is what is nearest to waking."
         ],
@@ -533,16 +533,16 @@ const SLIDES = [
   { id:"s3", title:"The teenage clock really does run late",
     lead:"Feeling alert at 11pm is not a character flaw and it is not proof you are a “night person” for life. Two measurable things change during adolescence.",
     pts:[
-      ["1","<b>The circadian phase delays</b> by roughly one to two hours — the body clock's whole schedule shifts later."],
+      ["1","<b>The circadian phase delays</b> by roughly one to two hours. The body clock's whole schedule shifts later."],
       ["2","<b>Sleep pressure builds more slowly</b> across the evening than it does in younger children, so the pull toward bed arrives later."],
       ["3","The requirement does <b>not</b> change: 8–10 hours for ages 14–17 remains the Australian benchmark."]
     ],
-    pull:{ lbl:"The squeeze", t:"A later clock plus an unchanged school start time is a structural problem, not a willpower problem. It is also why the fix is usually to move the <i>morning</i> — light and a fixed wake time — rather than simply ordering an earlier bedtime." },
+    pull:{ lbl:"The squeeze", t:"A later clock plus an unchanged school start time is a structural problem, not a willpower problem. It is also why the fix is usually to move the <i>morning</i> (light and a fixed wake time) rather than simply ordering an earlier bedtime." },
     src:"Better Health Channel (Vic); Royal Children's Hospital Melbourne; Australian Government sleep guidelines.",
     q:{ kind:"mcq",
         q:"A student argues: “My body clock has shifted later, so biologically I need less sleep than a 12-year-old.” What is wrong with this reasoning?",
         opts:[
-          "Nothing — a later clock does mean a shorter sleep requirement.",
+          "Nothing. A later clock does mean a shorter sleep requirement.",
           "The clock shifts later but the 8–10 hour requirement is unchanged; timing and duration are two different things.",
           "The body clock does not actually shift during adolescence.",
           "It is wrong because teenagers need more sleep than younger children, not the same."
@@ -553,12 +553,12 @@ const SLIDES = [
   { id:"s4", title:"You cannot feel your own sleep debt",
     lead:"This is the finding that changes how you should read your own experience.",
     pts:[
-      ["1","In controlled studies, people restricted to about six hours a night show <b>objective performance</b> — reaction time, attention, error rate — that keeps declining day after day."],
+      ["1","In controlled studies, people restricted to about six hours a night show <b>objective performance</b> (reaction time, attention, error rate) that keeps declining day after day."],
       ["2","Their <b>self-rated sleepiness</b> rises for the first few days and then levels off. They stop feeling worse."],
       ["3","So after a week, someone can genuinely report feeling “fine” while performing measurably worse than they did on day one."]
     ],
-    pull:{ lbl:"The trap", t:"“I'm fine on six hours” is a statement about how you feel, not about how you perform. Those two things come apart under chronic restriction — which is exactly why a written diary beats a memory." },
-    src:"Chronic sleep restriction research (Van Dongen et al., 2003) — a widely replicated finding.",
+    pull:{ lbl:"The trap", t:"“I'm fine on six hours” is a statement about how you feel, not about how you perform. Those two things come apart under chronic restriction. That is why a written diary beats a memory." },
+    src:"Chronic sleep restriction research (Van Dongen et al., 2003), a widely replicated finding.",
     q:{ kind:"mcq",
         q:"Why does this finding make self-report an unreliable way to judge whether you are getting enough sleep?",
         opts:[
@@ -571,11 +571,11 @@ const SLIDES = [
         explain:"The two measures <b>come apart</b>. Feeling adapted is not the same as being adapted. This is the reason the task this week is a written record made each morning, not a judgement made at the end of the week." } },
 
   { id:"s5", title:"Social jetlag",
-    lead:"There is a way to measure the gap between your school-week sleep and your weekend sleep — and it behaves like flying between time zones.",
+    lead:"There is a way to measure the gap between your school-week sleep and your weekend sleep. It works like flying between time zones.",
     pts:[
       ["1","Find the <b>midpoint</b> of your sleep: halfway between falling asleep and waking. School night 11pm→7am gives a midpoint of 3am."],
       ["2","Do the same for a free night. 1am→10am gives a midpoint of 5.30am."],
-      ["3","The difference — here <b>2.5 hours</b> — is your social jetlag. Your body has effectively changed time zone and must change back by Monday."]
+      ["3","The difference, here <b>2.5 hours</b>, is your social jetlag. Your body has effectively changed time zone and must change back by Monday."]
     ],
     pull:{ lbl:"Remember the reset rate", t:"The body clock can usually only be shifted by about one to two hours per day, even with well-timed light. A 2.5-hour weekend shift cannot be undone by Monday morning." },
     src:"Social jetlag (Wittmann & Roenneberg); reset rate from the NIH curriculum supplement.",
@@ -583,16 +583,16 @@ const SLIDES = [
         q:"A student sleeps 11.30pm → 6.30am on school nights, and 1.30am → 10.30am on Saturday. What is their social jetlag, in hours?",
         a:3, tol:0.05, unit:"hours",
         hint:"Work out each midpoint first, then find the difference between the two midpoints.",
-        explain:"School night is 11.30pm → 6.30am, so 7 hours, and the midpoint sits 3½ hours in: <b>3.00am</b>. Saturday is 1.30am → 10.30am, so 9 hours, midpoint 4½ hours in: <b>6.00am</b>. The social jetlag is the gap between the midpoints — <b>3 hours</b>. If you answered 1.5, you halved a figure that the midpoint calculation had already halved." } },
+        explain:"School night is 11.30pm → 6.30am, so 7 hours, and the midpoint sits 3½ hours in: <b>3.00am</b>. Saturday is 1.30am → 10.30am, so 9 hours, midpoint 4½ hours in: <b>6.00am</b>. The social jetlag is the gap between the midpoints: <b>3 hours</b>. If you answered 1.5, you halved a figure that the midpoint calculation had already halved." } },
 
   { id:"s6", title:"Light is the main lever",
     lead:"The body clock is set by light more than by anything else. Which direction it moves depends entirely on <i>when</i> the light arrives.",
     pts:[
       ["1","<b>Light in the morning pulls the clock earlier.</b> This is the one that helps you fall asleep sooner tonight."],
       ["2","<b>Light in the late evening pushes the clock later.</b> This is the one that makes tomorrow worse."],
-      ["3","Outdoor daylight is far more intense than indoor lighting — stepping outside for a few minutes after waking does more than any lamp."]
+      ["3","Outdoor daylight is far brighter than indoor lighting. Stepping outside for a few minutes after waking does more than any lamp."]
     ],
-    pull:{ lbl:"Where students get this wrong", t:"Most people try to fix sleep by controlling the night. The higher-leverage change is usually a fixed wake time plus getting outside soon after waking — because that is the input that moves the clock in the direction you want." },
+    pull:{ lbl:"Where students get this wrong", t:"Most people try to fix sleep by controlling the night. The change that does more is usually a fixed wake time plus getting outside soon after waking, because that is the input that moves the clock in the direction you want." },
     src:"Better Health Channel (Vic); Royal Children's Hospital Melbourne.",
     q:{ kind:"mcq",
         q:"A student wants to fall asleep an hour earlier than they currently can. Which single change targets the underlying body clock most directly?",
@@ -603,10 +603,10 @@ const SLIDES = [
           "Turning the bedroom light off an hour before bed but keeping the phone."
         ],
         a:1,
-        explain:"Morning light <b>advances</b> the clock — it moves your natural sleep timing earlier, which is the actual goal. Lying in bed earlier does not shift the clock and often just adds frustration; a weekend sleep-in shifts it the wrong way." } },
+        explain:"Morning light <b>advances</b> the clock: it moves your natural sleep timing earlier, which is the actual goal. Lying in bed earlier does not shift the clock and often just adds frustration; a weekend sleep-in shifts it the wrong way." } },
 
   { id:"s7", title:"Caffeine has a half-life",
-    lead:"Caffeine works by blocking the adenosine receptors that Process S depends on. It does not remove the adenosine — it hides it. And it leaves your system slowly.",
+    lead:"Caffeine works by blocking the adenosine receptors that Process S depends on. It does not remove the adenosine. It hides it. And it leaves your system slowly.",
     pts:[
       ["1","The half-life of caffeine is roughly <b>5 to 6 hours</b> in a typical adult: after that long, about half the dose is still active."],
       ["2","So a large energy drink at <b>3pm</b> still has around half its caffeine working at <b>9pm</b>, and about a quarter at <b>3am</b>."],
@@ -618,17 +618,17 @@ const SLIDES = [
         q:"Treat caffeine's half-life as 6 hours. A student drinks a caffeine dose of 160 mg at 4pm. Approximately how many mg are still active at 10pm?",
         a:80, tol:1, unit:"mg",
         hint:"How many half-lives have passed between 4pm and 10pm?",
-        explain:"4pm to 10pm is <b>6 hours</b> — exactly one half-life. Half of 160 mg is <b>80 mg</b>. By 4am, two more half-lives on, roughly 20 mg would still be circulating." } },
+        explain:"4pm to 10pm is <b>6 hours</b>, exactly one half-life. Half of 160 mg is <b>80 mg</b>. By 4am, two more half-lives on, roughly 20 mg would still be circulating." } },
 
   { id:"s8", title:"What short sleep actually costs",
-    lead:"Four systems, from the strongest evidence to the weakest. Notice that they are not equally well established — that matters for how confidently you should state them.",
+    lead:"Four systems, from the strongest evidence to the weakest. Notice that they are not equally well established. That matters for how confidently you should state them.",
     pts:[
-      ["1","<b>Learning.</b> Sleep consolidates the day's learning. Short sleep degrades attention, working memory and the ability to encode new material — this is very well established."],
+      ["1","<b>Learning.</b> Sleep consolidates the day's learning. Short sleep degrades attention, working memory and the ability to take in new material. This is very well established."],
       ["2","<b>Safety.</b> Fatigue slows reaction time and produces microsleeps. Drowsy driving is a recognised major contributor to road deaths, and young drivers are heavily over-represented."],
-      ["3","<b>Mood.</b> Poor sleep in adolescence is a consistent predictor of later anxiety and depression. Most of this evidence is correlational — it shows a strong link, not a proven one-way cause."],
+      ["3","<b>Mood.</b> Poor sleep in adolescence is a consistent predictor of later anxiety and depression. Most of this evidence is correlational: it shows a strong link, not a proven one-way cause."],
       ["4","<b>Body systems.</b> Sleep supports growth, recovery and immune function. Specific percentage claims that circulate in slide decks are often traceable to a single small study."]
     ],
-    pull:{ lbl:"Say it accurately", t:"“Poor sleep in adolescence is a strong predictor of later depression and anxiety” is defensible. “Not sleeping gives you depression” is not — and overstating it is the fastest way to lose an audience that has heard it before." },
+    pull:{ lbl:"Say it accurately", t:"“Poor sleep in adolescence is a strong predictor of later depression and anxiety” is defensible. “Not sleeping gives you depression” is not, and overstating it is the fastest way to lose an audience that has heard it before." },
     src:"Australian Government sleep guidelines; Better Health Channel; RCH Melbourne; NIH.",
     q:{ kind:"mcq",
         q:"Which of these four statements is stated at the level of confidence the evidence actually supports?",
@@ -642,7 +642,7 @@ const SLIDES = [
         explain:"Option B matches the evidence: a strong, repeatedly observed <b>association</b> across many studies. Option A overstates it into single-cause certainty, option C ignores the evidence entirely, and option D takes a long-term population-level link and misapplies it to one night." } },
 
   { id:"s9", title:"Judging a sleep claim",
-    lead:"You will meet sleep claims from apps, supplements, influencers and slide decks — including this one. Three questions decide whether a claim is worth acting on.",
+    lead:"You will meet sleep claims from apps, supplements, influencers and slide decks, including this one. Three questions decide whether a claim is worth acting on.",
     pts:[
       ["1","<b>Who is the source, and what do they gain?</b> A health department, a children's hospital and a company selling a sleep supplement are not equivalent authorities."],
       ["2","<b>Is it a measurement or an estimate?</b> A wearable's “sleep score” is an estimate built from movement and heart rate. It is not a clinical sleep measurement and should not override how you actually function."],
@@ -653,20 +653,20 @@ const SLIDES = [
     q:{ kind:"mcq",
         q:"A slide deck states: “Not getting enough sleep causes the number of T cells in a teenager's body to fall by 30 to 40%.” Applying the three questions, what is the best response?",
         opts:[
-          "Accept it — it is a specific number, so it must come from research.",
+          "Accept it. It is a specific number, so it must come from research.",
           "Reject it outright, because immune effects of sleep loss are not real.",
           "Treat it as unverified until traced to its study: check who was measured, how many, and whether the finding was about teenagers at all.",
           "Accept it if the slide deck was made by a teacher."
         ],
         a:2,
-        explain:"A precise-sounding number is not evidence of a reliable source — it is often the sign of a single small study travelling a long way without its context. Sleep does support immune function; the correct move is to trace <b>this</b> claim rather than accept or dismiss it on the strength of the number." } }
+        explain:"A precise-sounding number is not evidence of a reliable source. It is often the sign of a single small study travelling a long way without its context. Sleep does support immune function; the correct move is to trace <b>this</b> claim rather than accept or dismiss it on the strength of the number." } }
 ];
 
 /* ================= SLEEP AUDIT (harder, two sections) ================= */
 const AUDIT = [
   { id:"a1", title:"Reading the evidence", core:true,
-    teach:`<b>What this section is testing.</b> Not whether you can recall a fact — whether you can read a claim
-      carefully enough to catch what is wrong with it. Watch for four moves:
+    teach:`<b>What this section is testing.</b> Can you read a claim
+      carefully enough to catch what is wrong with it? Watch for four moves:
       <ul>
         <li>Confusing <b>timing</b> (when you sleep) with <b>duration</b> (how much).</li>
         <li>Turning an <b>association</b> into a <b>cause</b>.</li>
@@ -698,7 +698,7 @@ const AUDIT = [
               "Interviews with 200 students who say phones keep them awake.",
               "A finding that phone sales and reported teen insomnia have both risen since 2010."],
         a:1,
-        explain:"Only the second <b>changes something and measures the effect</b> — and random assignment rules out the possibility that students who already sleep badly are the ones reaching for phones. The last option is the classic trap: two things rising together over time is the weakest form of evidence there is." },
+        explain:"Only the second <b>changes something and measures the effect</b>, and random assignment rules out the possibility that students who already sleep badly are the ones reaching for phones. The last option is the classic trap: two things rising together over time is the weakest form of evidence there is." },
       { id:"a1a3", kind:"mcq",
         q:"A wearable reports a “sleep score” of 62/100 after a night the student felt rested and performed well at school. What is the most reasonable interpretation?",
         opts:["The student was actually tired and did not notice.",
@@ -706,7 +706,7 @@ const AUDIT = [
               "The device is broken and should be replaced.",
               "Sleep scores are meaningless and should never be looked at."],
         a:1,
-        explain:"A consumer sleep score is <b>inferred</b>, not measured in the clinical sense. It is not worthless — trends over weeks can be informative — but a single night's score should not override how the student actually functioned. Note that option A makes the same mistake in reverse to slide 4: there, feeling fine was unreliable across <i>chronic restriction</i>; here a single score is being trusted over a single day's real performance." },
+        explain:"A consumer sleep score is <b>inferred</b>, not measured in the clinical sense. It is not worthless (trends over weeks can be informative), but a single night's score should not override how the student actually functioned. Note that option A makes the same mistake in reverse to slide 4: there, feeling fine was unreliable across <i>chronic restriction</i>; here a single score is being trusted over a single day's real performance." },
       { id:"a1a4", kind:"mcq",
         q:"Which of these correctly separates timing from duration?",
         opts:["Teenagers need less sleep because their body clock runs later.",
@@ -722,7 +722,7 @@ const AUDIT = [
               "Sleep has no established link to cardiovascular health.",
               "Sleeping badly this week will damage your heart."],
         a:1,
-        explain:"The cardiovascular link is a <b>long-term, population-level</b> association. Attaching it to a single night, or to one bad week, misuses the evidence — and is the kind of overstatement that makes students stop believing the rest of the message." }
+        explain:"The cardiovascular link is a <b>long-term, population-level</b> association. Attaching it to a single night, or to one bad week, misuses the evidence. It is the kind of overstatement that makes students stop believing the rest of the message." }
     ],
     itemsB:[
       { id:"a1b1", kind:"mcq",
@@ -744,7 +744,7 @@ const AUDIT = [
       { id:"a1b3", kind:"mcq",
         q:"A supplement site claims its product is “clinically proven to reset your body clock overnight”. Which check most directly undermines the claim?",
         opts:["The site has poor design.",
-              "The body clock can generally only be shifted by about one to two hours per day, so “reset overnight” contradicts established evidence — and the seller profits from the claim.",
+              "The body clock can generally only be shifted by about one to two hours per day, so “reset overnight” contradicts established evidence, and the seller profits from the claim.",
               "The product is expensive.",
               "Other students say it did not work for them."],
         a:1,
@@ -764,7 +764,7 @@ const AUDIT = [
               "Sleep has no effect on learning; only study time matters.",
               "Sleep replaces the need for revision."],
         a:1,
-        explain:"Option B is the accurate, hedged version — it names the mechanism (consolidation) and the measurable cost (attention and encoding) without overclaiming perfection or replacing effort." }
+        explain:"Option B is the accurate, careful version. It names the mechanism (consolidation) and the measurable cost (attention and encoding) without overclaiming perfection or replacing effort." }
     ] },
 
   { id:"a2", title:"Applying it", core:true,
@@ -772,7 +772,7 @@ const AUDIT = [
       targets the actual mechanism. Two habits to carry in:
       <ul>
         <li><b>Work backwards from the fixed point.</b> The wake time is fixed by school. Everything else is calculated
-            from it — including the sleep latency you have to allow for.</li>
+            from it, including the sleep latency you have to allow for.</li>
         <li><b>Match the fix to the cause.</b> A body-clock problem needs a light-and-timing fix. A sleep-pressure
             problem needs a caffeine or nap fix. An environment problem needs an environment fix. Using the wrong
             lever is why most sleep plans fail.</li>
@@ -782,7 +782,7 @@ const AUDIT = [
         <li><b>Latency is part of the maths.</b> Time in bed − time to fall asleep = time asleep. If you need 9 hours
             asleep and take 30 minutes to drop off, lights out is 9 hours 30 before the alarm.</li>
         <li><b>Sleep debt accumulates by subtraction, every night.</b> Nightly shortfall × number of nights. Do not
-            try to average it in your head — subtract each night from the target.</li>
+            try to average it in your head. Subtract each night from the target.</li>
         <li><b>Name the mechanism before you pick the fix.</b> Ask: is this person's problem <i>when</i> their clock is
             set, <i>how much</i> pressure has built, or <i>what the room is like</i>? Then choose the lever that acts on
             that specific thing.</li>
@@ -792,20 +792,20 @@ const AUDIT = [
         q:"A student must wake at 6.45am. They want 9 hours of actual sleep and usually take 25 minutes to fall asleep. What time should lights be out? Enter as a 24-hour time, e.g. 21:40.",
         kindTime:true, a:"21:20", unit:"24-hour time",
         hint:"Subtract the sleep you need, then subtract the time it takes to get to sleep.",
-        explain:"6.45am minus 9 hours is <b>9.45pm</b> asleep. Allowing 25 minutes to fall asleep means lights out at <b>9.20pm — 21:20</b>. Forgetting latency is the most common error: it silently costs you half an hour every single night." },
+        explain:"6.45am minus 9 hours is <b>9.45pm</b> asleep. Allowing 25 minutes to fall asleep means lights out at <b>9.20pm (21:20)</b>. Forgetting latency is the most common error: it silently costs you half an hour every single night." },
       { id:"a2a2", kind:"num",
         q:"A student needs 9 hours a night. Monday to Friday they average 6 hours 30 minutes. Across those five school nights, what is their total sleep debt in hours?",
         a:12.5, tol:0.05, unit:"hours",
         hint:"Find the nightly shortfall first, then multiply by five.",
-        explain:"Shortfall is 9 − 6.5 = <b>2.5 hours</b> per night. Over five nights that is <b>12.5 hours</b> — more than an entire night's sleep missing by Friday. A single weekend sleep-in cannot repay it, and trying to shifts the clock further later." },
+        explain:"Shortfall is 9 − 6.5 = <b>2.5 hours</b> per night. Over five nights that is <b>12.5 hours</b>: more than a whole night's sleep missing by Friday. A single weekend sleep-in cannot repay it, and trying to shifts the clock further later." },
       { id:"a2a3", kind:"mcq",
         q:"A student falls asleep easily but wakes repeatedly and feels unrefreshed. Their room is warm, the TV is on a timer and a phone buzzes on the bedside table. Which lever is the right one to pull first?",
         opts:["Move the wake-up time an hour later.",
-              "Fix the sleep environment — temperature, noise, light and the phone's position.",
+              "Fix the sleep environment: temperature, noise, light and where the phone is.",
               "Cut caffeine after midday.",
               "Get outside for morning light."],
         a:1,
-        explain:"The described problem is <b>fragmented sleep</b>, and every named cause is environmental. Morning light and caffeine timing are the right tools for a different problem — trouble getting to sleep, or a clock set too late. Matching lever to mechanism is the whole skill." },
+        explain:"The described problem is <b>fragmented sleep</b>, and every named cause is environmental. Morning light and caffeine timing are the right tools for a different problem: trouble getting to sleep, or a clock set too late. Matching lever to mechanism is the whole skill." },
       { id:"a2a4", kind:"mcq",
         q:"A student cannot fall asleep before 1am and must wake at 7am. They want to shift to a midnight sleep onset. What is the most realistic plan?",
         opts:["Go to bed at midnight tonight and stay there until they fall asleep.",
@@ -818,19 +818,19 @@ const AUDIT = [
         q:"Take caffeine's half-life as 5 hours. A student has 200 mg at 2pm. Roughly how many mg remain active at midnight? Round to the nearest whole mg.",
         a:50, tol:2, unit:"mg",
         hint:"How many complete half-lives fit between 2pm and midnight?",
-        explain:"2pm to midnight is <b>10 hours</b> — two half-lives. 200 → 100 → <b>50 mg</b>. That is roughly a strong cup of coffee's worth still circulating at the exact moment they are trying to fall asleep." }
+        explain:"2pm to midnight is <b>10 hours</b>: two half-lives. 200 → 100 → <b>50 mg</b>. That is roughly a strong cup of coffee's worth still circulating at the exact moment they are trying to fall asleep." }
     ],
     itemsB:[
       { id:"a2b1", kind:"num",
         q:"A student must wake at 7.15am, wants 8 hours 30 minutes of actual sleep, and takes about 20 minutes to fall asleep. What time should lights be out? Enter as a 24-hour time.",
         kindTime:true, a:"22:25", unit:"24-hour time",
         hint:"Subtract the sleep needed from the wake time, then subtract the latency.",
-        explain:"7.15am minus 8 hours 30 is <b>10.45pm</b> asleep; minus 20 minutes latency gives lights out at <b>10.25pm — 22:25</b>." },
+        explain:"7.15am minus 8 hours 30 is <b>10.45pm</b> asleep; minus 20 minutes latency gives lights out at <b>10.25pm (22:25)</b>." },
       { id:"a2b2", kind:"num",
         q:"A student needs 9 hours. Their week is: 7h, 6h, 6h30, 7h, 5h30. What is the total sleep debt across those five nights, in hours?",
         a:13, tol:0.05, unit:"hours",
         hint:"Subtract each night from 9, then add the five shortfalls.",
-        explain:"Shortfalls are 2 + 3 + 2.5 + 2 + 3.5 = <b>13 hours</b>. Note that no single night looks catastrophic — the damage is entirely in the accumulation, which is exactly why it is hard to notice from the inside." },
+        explain:"Shortfalls are 2 + 3 + 2.5 + 2 + 3.5 = <b>13 hours</b>. Note that no single night looks terrible. The damage is all in the build-up, which is why it is hard to notice from the inside." },
       { id:"a2b3", kind:"mcq",
         q:"A student takes over an hour to fall asleep, plays a competitive game until 11pm, and has an energy drink at training at 5pm. Which two changes target the causes most directly?",
         opts:["A later wake time and a darker room.",
@@ -838,7 +838,7 @@ const AUDIT = [
               "Morning light and a cooler room.",
               "A longer weekend sleep-in and a earlier dinner."],
         a:1,
-        explain:"Long sleep latency here has two named causes: <b>high arousal</b> close to bed and <b>caffeine still active</b> at bedtime — a 5pm dose is roughly half-strength at 11pm. Morning light is a good habit but treats a different problem." },
+        explain:"Long sleep latency here has two named causes: <b>high arousal</b> close to bed and <b>caffeine still active</b> at bedtime: a 5pm dose is roughly half-strength at 11pm. Morning light is a good habit but treats a different problem." },
       { id:"a2b4", kind:"mcq",
         q:"Which weekend plan best limits social jetlag while still allowing extra rest?",
         opts:["Sleep in three hours later on both days.",
@@ -851,7 +851,7 @@ const AUDIT = [
         q:"A student sleeps 12.00am → 7.00am on school nights and 2.00am → 11.00am on Sunday morning. What is their social jetlag in hours?",
         a:3, tol:0.05, unit:"hours",
         hint:"Find the midpoint of each sleep period, then the gap between the midpoints.",
-        explain:"School-night midpoint: <b>3.30am</b>. Weekend midpoint: <b>6.30am</b>. Social jetlag is <b>3 hours</b> — roughly the equivalent of flying to Perth and back every weekend." }
+        explain:"School-night midpoint: <b>3.30am</b>. Weekend midpoint: <b>6.30am</b>. Social jetlag is <b>3 hours</b>, about the same as flying to Perth and back every weekend." }
     ] }
 ];
 
@@ -905,38 +905,37 @@ function renderHome(){
   const wrap = el("home-steps"); wrap.innerHTML="";
   const steps = [
     { t:"The word list",
-      d:"Ten words — meanings plus the prefix, root and suffix that build each one. Read before the briefing.",
-      done:S.studied, locked:false, fn:()=>go("study"), tag:S.studied?"READ":"" },
+      d:"Ten words, with the prefix, root and suffix that build each one.",
+      done:S.studied, fn:()=>go("study"), tag:S.studied?"READ":"" },
     { t:"The briefing",
       d:"Nine slides your teacher will walk through, then one checkpoint question per slide. Get one wrong and you go back to that slide before you try again.",
-      done:S.checkDone, locked:!S.studied, fn:()=>startSlides(),
+      done:S.checkDone, fn:()=>startSlides(),
       tag:S.checkDone ? `${checkFirstCount()}/${SLIDES.length} FIRST TRY`
         : (S.slidesDone ? "SLIDES SEEN" : "") },
     { t:"Word builders",
       d:"Build each word from its parts. Some tiles in the bank belong to other words.",
-      done:S.done.build, locked:!S.checkDone, fn:()=>startBuild(),
+      done:S.done.build, fn:()=>startBuild(),
       tag:S.done.build ? `${buildFirstCount()}/${WORDS.length} CLEAN`
         : (buildCount() ? `${buildCount()}/${WORDS.length}` : "") },
     { t:"Find your target",
       d:"Work back from your wake-up time through your sleep latency to a real lights-out time, and see the week's projected debt.",
-      done:!!S.target, locked:!S.done.build, fn:()=>startTarget(),
+      done:!!S.target, fn:()=>startTarget(),
       tag:S.target ? `LIGHTS OUT ${S.target.lightsOut}` : "" },
     { t:"Sleep audit",
       d:"Two harder sections: reading the evidence, then applying it. Under 80% on a section means a reteach and a fresh set of questions.",
-      done:S.done.audit, locked:!S.target, fn:()=>startAudit(),
+      done:S.done.audit, fn:()=>startAudit(),
       tag:S.done.audit ? `${auditFirstCount()}/${auditItems().length} FIRST TRY` : "" },
     { t:"Report &amp; paper sleep diary",
       d:"Enter your name and student ID, print your report, and print the seven-night paper diary you'll fill in this week.",
-      done:false, locked:false, fn:()=>go("report"), tag:"ANY TIME" }
+      done:false, fn:()=>go("report"), tag:"ANY TIME" }
   ];
   steps.forEach((st,i)=>{
     const b=document.createElement("button");
     b.type="button";
     b.className="step"+(st.done?" done":"");
-    b.disabled=st.locked;
     b.innerHTML=`<span class="num">${st.done?"✓":i+1}</span>`+
       `<span><span class="t">${st.t}</span><br><span class="d">${st.d}</span></span>`+
-      `<span class="tag">${st.locked?"LOCKED":st.tag}</span>`;
+      `<span class="tag">${st.tag}</span>`;
     b.addEventListener("click",st.fn);
     wrap.appendChild(b);
   });
@@ -1000,7 +999,7 @@ function slideHTML(sl, i){
 
 function startSlides(){
   if(!S.startedAt){ S.startedAt=Date.now(); save(); }
-  /* Once the checkpoints are cleared the slides stay reachable — a teacher needs
+  /* Once the checkpoints are cleared the slides stay reachable. A teacher needs
      to be able to re-present them, and the score lives on the report anyway. */
   if(!S.checkDone && S.slidesDone && confirmSkip()){ startCheck(); return; }
   curSlide = 0; go("slides"); renderSlide();
@@ -1037,7 +1036,7 @@ function renderSlide(){
   el("slideFoot").textContent = S.checkDone
     ? "You've cleared these questions. The slides stay here for revision and for presenting to the class."
     : (last
-      ? "Nine checkpoint questions follow — one per slide. A wrong answer sends you back to that slide."
+      ? "Nine checkpoint questions follow, one per slide. A wrong answer sends you back to that slide."
       : "Your teacher will talk through these. Present mode scales the slide for the projector.");
 }
 el("slideToQ").addEventListener("click",()=>{ S.slidesDone=true; save(); setPresent(false); startCheck(); });
@@ -1060,7 +1059,7 @@ function startCheck(){
   if(!queue.length){ finishCheck(); return; }
   checkNext(shuffleKeepOrder(queue));
 }
-/* keep slide order — the questions build on each other */
+/* keep slide order: the questions build on each other */
 function shuffleKeepOrder(q){ return q.slice(); }
 
 function checkProgress(){
@@ -1157,7 +1156,7 @@ function renderSendback(sl, i, queue){
   const area = qc("#sbarea");
   area.innerHTML =
     `<div class="sendback">
-       <div class="hd">Back to slide ${i+1} — read it again</div>
+       <div class="hd">Back to slide ${i+1}. Read it again</div>
        <div class="slidecopy">
          <h4>${esc(sl.title)}</h4>
          <p style="margin-bottom:8px">${sl.lead}</p>
@@ -1169,7 +1168,7 @@ function renderSendback(sl, i, queue){
   const nextrow = qc("#nextrow");
   const b=document.createElement("button");
   b.type="button"; b.className="btn btn-primary"; b.disabled=true;
-  b.textContent = "I've re-read it — the question comes back later";
+  b.textContent = "I've re-read it. The question comes back later";
   nextrow.appendChild(b);
   let left = DWELL;
   const t = setInterval(()=>{
@@ -1374,7 +1373,7 @@ function startTarget(){
   el("target-body").innerHTML =
     `<div class="teach">
        <b>Work backwards from the one time you don't control.</b> Your wake time is set by school. Everything else is
-       calculated from it — including your <b>sleep latency</b>, the time you actually lie there before sleep takes
+       calculated from it, including your <b>sleep latency</b>, the time you actually lie there before sleep takes
        over. Leaving latency out is why so many bedtime plans quietly fail by half an hour a night.
      </div>
      <div class="calcgrid">
@@ -1428,19 +1427,18 @@ function computeTarget(store){
        <div class="lbl">Lights out, school nights</div>
        <div class="big">${minsToStr(lightsOut)}</div>
        <div class="ladder">
-         <div class="r"><span class="k">Wind-down</span><span>${minsToStr(windDown)} — stop gaming, scrolling and homework</span></div>
-         <div class="r"><span class="k">Lights out</span><span>${minsToStr(lightsOut)} — allowing ${lat} min to fall asleep</span></div>
-         <div class="r"><span class="k">Asleep by</span><span>${minsToStr(asleepBy)} — for ${need} hours</span></div>
-         <div class="r"><span class="k">Wake</span><span>${minsToStr(wakeMins)} — same time every day, then get outside</span></div>
+         <div class="r"><span class="k">Wind-down</span><span>${minsToStr(windDown)}: stop gaming, scrolling and homework</span></div>
+         <div class="r"><span class="k">Lights out</span><span>${minsToStr(lightsOut)}, allowing ${lat} min to fall asleep</span></div>
+         <div class="r"><span class="k">Asleep by</span><span>${minsToStr(asleepBy)}, for ${need} hours</span></div>
+         <div class="r"><span class="k">Wake</span><span>${minsToStr(wakeMins)}, same time every day, then get outside</span></div>
        </div>
        <div class="debtnote">
          ${shortfall>0
            ? `At ${actual} hours a night you are ${shortfall} hour${shortfall===1?"":"s"} short of your target.
-              Across five school nights that is <b>${weekDebt} hours</b> of sleep debt by Friday
-              ${weekDebt>=need ? `— more than one entire night's sleep.` : `.`}
+              Across five school nights that is <b>${weekDebt} hours</b> of sleep debt by Friday${weekDebt>=need ? `: more than one whole night's sleep.` : `.`}
               A weekend sleep-in cannot repay it, and a long one pushes your body clock further late.`
            : `You are already meeting your target on paper. The diary this week will show whether that holds up
-              night by night — remember that self-report drifts, which is exactly what slide 4 was about.`}
+              night by night. Remember that self-report drifts: that was slide 4.`}
        </div>
      </div>`;
 
@@ -1480,7 +1478,7 @@ function runAuditSet(sec, isRetry, idx){
     body.innerHTML =
       `<div class="stagepath">${AUDIT.map(s=>
         `<span class="spip${S.done["sec_"+s.id]?" done":""}${s.id===sec.id?" now":""}">${esc(s.title)}</span>`).join("")}</div>
-       <h2>${esc(sec.title)}${isRetry?" — second set":""}</h2>
+       <h2>${esc(sec.title)}${isRetry?": second set":""}</h2>
        <div class="teach">${isRetry?sec.reteach:sec.teach}</div>
        <p class="muted">${total} questions. Your <b>first attempt</b> on each is what the report records; anything you
          get wrong comes back until you clear it.</p>
@@ -1579,7 +1577,7 @@ function runAuditSet(sec, isRetry, idx){
       S.reteach[sec.id] = true; save();
       body.innerHTML =
         `<div class="sumbox"><div class="big ${cls}">${got}/${total}</div>
-          <p class="muted">first attempts on this set · ${pct}% — below the 80% you need to move on</p></div>
+          <p class="muted">first attempts on this set · ${pct}%. Below the 80% you need to move on</p></div>
          <div class="teach"><b>Reteach.</b> ${sec.reteach}</div>
          <p class="muted">A <b>fresh set</b> of ${sec.itemsB.length} questions on the same skills follows. Your original
            score stays on the report; this second attempt is recorded beside it.</p>
@@ -1594,7 +1592,7 @@ function runAuditSet(sec, isRetry, idx){
     body.innerHTML =
       `<div class="sumbox"><div class="big ${cls}">${got}/${total}</div>
         <p class="muted">first attempts on ${isRetry?"the fresh set":"this section"} · ${pct}%</p>
-        ${isRetry?`<p class="muted" style="margin-top:8px">Both scores go on your report — the original and this one.</p>`:""}</div>
+        ${isRetry?`<p class="muted" style="margin-top:8px">Both scores go on your report: the original and this one.</p>`:""}</div>
        <div class="nextrow noprint">
          <button class="btn btn-ghost" id="auHome" type="button">Home</button>
          <button class="btn btn-primary" id="auNext" type="button">${last?"Go to my report and diary →":"Next section →"}</button>
@@ -1626,7 +1624,7 @@ function renderReport(){
   const rows = [];
 
   rows.push(S.studied
-    ? `<tr><td>Word list read</td><td class="score">✓</td><td>Ten words frontloaded with their morphemes</td></tr>`
+    ? `<tr><td>Word list read</td><td class="score">✓</td><td>Ten words with their morphemes</td></tr>`
     : `<tr><td>Word list read</td><td class="nf">not yet</td><td class="nf">—</td></tr>`);
 
   if(S.checkDone || Object.keys(S.first).some(k=>SLIDES.find(s=>s.id===k))){
@@ -1660,14 +1658,14 @@ function renderReport(){
     const items = sec.itemsA;
     const att = items.filter(it=>S.first[it.id]!==undefined);
     if(!att.length){
-      rows.push(`<tr><td>Audit — ${esc(sec.title)}</td><td class="nf">not started</td><td class="nf">—</td></tr>`);
+      rows.push(`<tr><td>Audit: ${esc(sec.title)}</td><td class="nf">not started</td><td class="nf">—</td></tr>`);
       return;
     }
     const got = items.filter(it=>S.first[it.id]===true).length;
     const note = S.reteach[sec.id]
-      ? `Below 80% — reteach given, fresh set scored ${S.retryScores[sec.id]!==undefined?S.retryScores[sec.id]+"/"+sec.itemsB.length:"—"}`
+      ? `Below 80%, reteach given, fresh set scored ${S.retryScores[sec.id]!==undefined?S.retryScores[sec.id]+"/"+sec.itemsB.length:"—"}`
       : (S.done["sec_"+sec.id] ? "Passed first time" : "NOT FINISHED");
-    rows.push(`<tr><td>Audit — ${esc(sec.title)}</td><td class="score">${got}/${items.length}</td><td>${note}</td></tr>`);
+    rows.push(`<tr><td>Audit: ${esc(sec.title)}</td><td class="score">${got}/${items.length}</td><td>${note}</td></tr>`);
   });
 
   const allItems = auditItems();
@@ -1704,7 +1702,7 @@ function renderReport(){
          ${rows.join("")}
          <tr><td><b>All scored questions</b></td>
              <td class="score"><b>${grandAtt?`${grandGot}/${grandAtt}`:"—"}</b></td>
-             <td>${grandAtt?`<b>${Math.round(100*grandGot/grandAtt)}%</b> on first attempts — every attempted question was then cleared through the retry loop`:"Nothing attempted yet"}</td></tr>
+             <td>${grandAtt?`<b>${Math.round(100*grandGot/grandAtt)}%</b> on first attempts. Every attempted question was then cleared through the retry loop`:"Nothing attempted yet"}</td></tr>
        </tbody>
      </table>
      <p class="muted">Verification code <span class="vcode">${vcode(`${S.name}|${S.sid}|${grandGot}|${grandAtt}|${S.sendbacks||0}|${buildFirstCount()}`)}</span>
@@ -1717,7 +1715,7 @@ function renderReport(){
      </div>
 
      <div class="diarysheet pagebreak">
-       <h3>Seven-night sleep diary — fill this in on paper</h3>
+       <h3>Seven-night sleep diary: fill this in on paper</h3>
        <p class="muted">Complete one row each <b>morning</b>, not at the end of the week. Slide 4 is the reason:
          under chronic short sleep, how you feel stops tracking how you perform, so a memory made on Sunday is not
          evidence. Bring the completed sheet to the next session.</p>
@@ -1745,7 +1743,7 @@ function renderReport(){
          <ol style="margin:6px 0 0 20px">
            <li>What was your average sleep, and how many nights fell inside the 8–10 hour range?</li>
            <li>Compare your latency on nights with screens in the final hour against nights without. What do your own
-               numbers show — and what would make that comparison stronger evidence?</li>
+               numbers show? What would make that comparison stronger evidence?</li>
            <li>Name <b>one</b> change for next week, say which mechanism it targets (body clock, sleep pressure, or
                environment), and state what you expect to see in the diary if it works.</li>
          </ol>
@@ -1753,30 +1751,30 @@ function renderReport(){
      </div>
 
      <details class="tnote noprint">
-       <summary>For teachers — running this session</summary>
+       <summary>For teachers: running this session</summary>
        <div class="in">
          <ol>
-           <li><b>5 min · Step 1.</b> Students read the word list. It is a read-gate: the briefing stays locked until they mark it read.</li>
+           <li><b>5 min · Step 1.</b> Students read the word list. Nothing is locked; the order is a recommendation.</li>
            <li><b>20 min · Step 2 slides.</b> Hit <i>Present mode</i> and drive the nine slides from the front. Arrow keys work; Esc exits. Slides 4, 5, 7 and 9 are the ones worth pausing on.</li>
            <li><b>15 min · Step 2 checkpoints.</b> Students work through nine questions on their own devices. A wrong answer reprints the slide with an eight-second forced re-read and re-queues the question, so nobody guesses their way through. The report counts send-backs.</li>
            <li><b>10 min · Step 3.</b> Word builders. Two boards of five words. Every meaning is on the board at once and one bank serves them all, coloured by prefix, root and suffix. The bank also carries decoy morphemes from real neighbouring words, so guessing by shape fails. A wrong build is never wiped: the student sends pieces back and tries again, and the report counts first fills only.</li>
            <li><b>5 min · Step 4.</b> Each student calculates their own lights-out time and sees their projected weekly debt.</li>
            <li><b>20 min · Step 5.</b> The audit. Under 80% on a section triggers a reteach and a parallel question set; both scores appear on the report.</li>
-           <li><b>Homework.</b> Print the report page — the diary sheet prints on its own page. Seven nights on paper, brought back next session.</li>
+           <li><b>Homework.</b> Print the report page. The diary sheet prints on its own page. Seven nights on paper, brought back next session.</li>
            <li><b>Next session.</b> Students answer the three questions on the back of the diary sheet. Question 2 is the assessable one: it asks them to treat their own data as evidence and to say what would make it stronger.</li>
          </ol>
          <p style="margin-top:10px"><b>Differentiation.</b> Every question can be attempted repeatedly with no penalty
            beyond the first-attempt record, so the floor is low and the ceiling is the audit's second set. Students who
            would rather not use a device can do the whole sequence from the printed report page and the paper diary.</p>
          <p style="margin-top:10px"><b>Data.</b> Nothing leaves the browser. There is no account, no upload and no
-           class dashboard — the report is printed or shown, and clearing browser data deletes it.</p>
+           class dashboard. The report is printed or shown, and clearing browser data deletes it.</p>
        </div>
      </details>
 
      <p class="muted" style="margin-top:18px">Sources: Australian Government sleep guidelines (8–10 hours, ages 14–17);
        Better Health Channel Victoria; Royal Children's Hospital Melbourne; NIH/NHLBI <i>Sleep, Sleep Disorders and
        Biological Rhythms</i>; Therapeutic Goods Administration (melatonin); eSafety Commissioner.
-       General information only — not individual medical advice. See a GP if sleep problems continue for two to four
+       General information only, not individual medical advice. See a GP if sleep problems continue for two to four
        weeks despite a steady routine.</p>`;
 
   el("rName").addEventListener("input",e=>{ S.name=e.target.value; save(); });
