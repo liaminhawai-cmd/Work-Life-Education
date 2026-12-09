@@ -11,10 +11,15 @@
 // talk     turn and talk, keyed to the slide it follows.
 // recall   the words for look, cover, jot (straight after the word work, and again
 //          at the end of the lesson).
+// after    the Before/After or closing prompt, written at the end of the lesson.
+// extend   Explore and extend: printed in the booklet and used in the lesson plans.
 // exit     audit items as [section, index]; under 80% on a section means its reteach
 //          slide and the same section's Set B items at those indexes.
 module.exports = {
   "sleep-lab": {
+    after: "“I'm fine on six hours.” What would you say now?",
+    extend: ["Start your sleep diary tonight (page 4). One row each morning for seven nights, not at the end of the week.",
+      "Next lesson, answer the three questions under the diary. Question 2 is marked: what do your numbers show, and what would make the comparison stronger evidence?"],
     doNow: "“I'm fine on six hours.” How would you know?",
     cues: [
       ["Process S: sleep pressure builds all day", "Process C: the body clock pushes alertness up", "The 10pm “second wind” hides the pressure"],
@@ -35,6 +40,9 @@ module.exports = {
     exit: [[0, 0], [0, 1], [1, 0], [1, 1]]
   },
   "purple-lab": {
+    after: "Write LGBTQIA+ letter by letter again. Then compare it with your Do now. What changed?",
+    extend: ["The 2017 survey: 61.6% voted yes, and distress also went up during the campaign. Why are both true?",
+      "Supportive schools go with better mental health. List two other things that could explain it."],
     doNow: "Write what LGBTQIA+ stands for and means, letter by letter, as far as you can get.",
     cues: [
       ["Identity: what is your gender?", "Orientation: who are you attracted to?", "Separate questions: one answer doesn't predict the other"],
@@ -54,6 +62,9 @@ module.exports = {
     exit: [[0, 0], [0, 1], [1, 0], [1, 1]]
   },
   "stress-lab": {
+    after: "Add to your Do now list. What's new?",
+    extend: ["Swap booklets with a partner. Does their first step in Problem solve have something Jayden could do today?",
+      "Take a real problem of your own through steps 1 to 6. You don't have to share it."],
     doNow: "List everything someone your age could do when stress gets too much.",
     cues: [
       ["Body: headaches, poor sleep, sick more often", "Feelings: overwhelmed, irritable, can't relax", "Actions: pulling away, forgetting; others notice first"],
@@ -74,6 +85,8 @@ module.exports = {
     exit: [[0, 0], [0, 1], [1, 0], [1, 1]]
   },
   "study-lab": {
+    after: "Which list won this time? Is it the same as your first test? What might a test next week show?",
+    extend: ["Pick a subject you find hard. Plan three study sessions over the week. Write what you will do to get it out of your head in each one."],
     doNow: "How do you usually study for a test?",
     cues: [
       ["Fluency: easy to read feels like knowing it", "The test takes the notes away", "Close the book: what can you write?"],
@@ -92,5 +105,9 @@ module.exports = {
             7: "Noah got half his flashcards wrong and wants to go back to reading. What do you tell him?" },
     recall: ["Retrieve", "Retention", "Interleave", "Fluency", "Mnemonic"],
     exit: [[0, 0], [0, 1], [1, 0], [1, 1]]
+  },
+  // Red Flag, Red Light has no lab structure; only its extension task lives here.
+  "red-flags": {
+    extend: ["Pick one red-light card. Rewrite it so it becomes a green flag. What did you have to change: how long, how often, why, or how it leaves the other person feeling?"]
   }
 };

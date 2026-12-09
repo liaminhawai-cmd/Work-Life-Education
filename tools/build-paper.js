@@ -2,9 +2,11 @@
 // to write in.
 //   paper/<module>-slides.pptx    the lesson, slide by slide, answers on reveal slides
 //                                 and the full module text in the speaker notes
-//   paper/<module>-booklet.pdf    A4, only the spaces students write in, keyed to the
-//                                 slides (Jot 1, Q4, Exit 2 ...). No content to flip
-//                                 back to, so recall is recall.
+//   paper/<module>-booklet.pdf    A4, double-sided: the prompts and the spaces students
+//                                 write in, keyed to the slides (Jot 1, Q4, Exit 2 ...).
+//                                 No answers, and nothing recalled shares a page with
+//                                 what it recalls.
+//   paper/<module>-booklet-pages.json  section -> page, for the lesson plans' links
 //   paper/<module>-booklet.html   its print master
 // Slide cues and prompts: tools/paper-lessons.js. Everything else is read from the
 // module (tools/wle-data.js). Run from the repository root:
@@ -264,66 +266,130 @@ function redFlagsDeck(d) {
 }
 
 /* ================================================================ booklet */
+// Fixed A4 pages, printed double-sided and stapled. Each page is laid out by hand so
+// that nothing a student recalls sits on the same page as its answer: the Words grid
+// and Cover and jot 1 are on opposite sides of a sheet, and so are List 1 recall,
+// First test and Test again in Study Lab. Prompts are printed, so the booklet still
+// makes sense away from the slides. Answers never are.
 const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const lines = n => `<div class="lines" style="height:${n * 8.5}mm"></div>`;
+const lines = n => `<div class="lines">${'<div class="ln"></div>'.repeat(n)}</div>`;
 const tick = t => `<span class="tick">☐ ${esc(t)}</span>`;
-const grid = (heads, rows, widths, h = 9) => `<table><tr>${heads.map((x, i) => `<th style="width:${widths[i] || "auto"}">${x}</th>`).join("")}</tr>
-${rows.map(r => `<tr style="height:${h}mm">${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
-const box = (lab, n) => `<div class="box"><div class="lab"${lab.length > 45 ? ' style="text-transform:none;letter-spacing:0;font-size:9.5pt;color:#1f1f1f;font-weight:600"' : ""}>${lab}</div>${lines(n)}</div>`;
+const grid = (heads, rows, widths, h = 9) => `<table>${heads ? `<tr>${heads.map((x, i) => `<th style="width:${widths[i] || "auto"}">${x}</th>`).join("")}</tr>` : ""}
+${rows.map(r => `<tr style="height:${h}mm">${r.map((c, i) => `<td${!heads && widths[i] ? ` style="width:${widths[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+// A writing box: small label, the printed prompt, then ruled lines.
+const box = (lab, prompt, n, extra = "") => `<div class="box"><div class="lab">${lab}</div>${prompt ? `<div class="q">${esc(prompt)}</div>` : ""}${lines(n)}${extra}</div>`;
+const h2 = (t, sub) => `<h2>${t}${sub ? ` <span>${sub}</span>` : ""}</h2>`;
 const CSS = a => `@page{size:A4;margin:12mm 14mm}*{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",sans-serif;font-size:10pt;color:#1f1f1f}
-h1{font-family:Georgia,serif;font-size:22pt;color:#${a}}h2{font-family:Georgia,serif;font-size:13pt;color:#${a};margin:5mm 0 2mm;break-after:avoid}
+body{font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",sans-serif;font-size:10pt;color:#1f1f1f;line-height:1.3}
+.pg{height:272mm;position:relative;break-after:page}.pg:last-child{break-after:auto}
+.in{height:264mm;overflow:hidden}
+.foot{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-size:8pt;color:#6b6256;border-top:1px solid #d8cfbb;padding-top:1mm}
+h1{font-family:Georgia,serif;font-size:22pt;color:#${a}}
+h2{font-family:Georgia,serif;font-size:13pt;color:#${a};margin:4mm 0 1.5mm;break-after:avoid}.in>h2:first-child{margin-top:0}
+h2 span{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:8.5pt;color:#6b6256;font-weight:400;margin-left:2mm}
 .top{display:flex;align-items:baseline;gap:6mm}.top .s{color:#6b6256;font-size:9pt}
-.name{display:flex;gap:6mm;margin:3mm 0 2mm}.name div{flex:1;border-bottom:1px solid #444;font-size:8.5pt;color:#666;padding-bottom:1mm}.name div:first-child{flex:2.5}
-.page{break-before:page}
-.lines{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8.5mm - 1px),#a29d93 calc(8.5mm - 1px),#a29d93 8.5mm)}
+.name{display:flex;gap:6mm;margin:3mm 0 3mm}.name div{flex:1;border-bottom:1px solid #444;font-size:8.5pt;color:#666;padding-bottom:1mm}.name div:first-child{flex:2.5}
+.ln{height:8mm;border-bottom:1px solid #b5afa4}.lines{padding-bottom:1mm}
 .box{border:1px solid #9a948a;border-radius:2mm;padding:1.5mm 3mm 0;margin:0 0 3mm;break-inside:avoid}
-.lab{font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6b6256}
-table{border-collapse:collapse;width:100%;margin-bottom:3mm;break-inside:avoid}th,td{border:1px solid #8f897d;padding:1mm 2mm;vertical-align:middle;text-align:left}
-th{background:#efebe3;font-size:8pt;text-transform:uppercase;letter-spacing:.3px}td:first-child{font-weight:700}
-.tick{margin-right:5mm;font-size:9.5pt}.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}`;
-const page = (d, body) => `<!DOCTYPE html>
+.lab{font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6b6256}
+.q{font-weight:600;margin-top:.5mm}
+.scen{font-style:italic;border-left:2.5mm solid #${a};padding:1mm 0 1mm 3mm;margin:0 0 3mm}
+table{border-collapse:collapse;width:100%;margin-bottom:3mm;break-inside:avoid}th,td{border:1px solid #8f897d;padding:.8mm 2mm;vertical-align:middle;text-align:left}
+th{background:#efebe3;font-size:7.5pt;text-transform:uppercase;letter-spacing:.3px}td:first-child{font-weight:700}
+.parts{font-weight:400;font-size:7.5pt;color:#555;margin-top:.3mm}.parts b{color:#1f1f1f}
+.f{font-weight:400;font-size:8pt;color:#6b6256}
+.tick{margin-right:5mm;font-size:9.5pt}.marks{padding:1mm 0 2mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.score{margin:-1mm 0 3mm}
+.strip{position:absolute;left:0;right:0;bottom:7mm;height:66mm}
+.cut{border-top:1.5px dashed #6b6256;font-size:8pt;color:#6b6256;padding-top:1mm;margin-bottom:2mm}
+.help td{font-weight:400}.help td:first-child{font-weight:700;width:42%}`;
+
+// Book: pages of [section names, html]. Writes the page map the lesson plans link to.
+function book(d, pages) {
+  const map = {};
+  pages.forEach(([names], i) => names.forEach(n => { map[n] = map[n] || i + 1; }));
+  const html = `<!DOCTYPE html>
 <!-- Generated by Work-Life-Education/tools/build-paper.js from ${d.id}/index.html and tools/paper-lessons.js. Edit those, not this file. -->
 <html lang="en-AU"><head><meta charset="UTF-8"><title>${esc(d.name)} booklet</title><style>${CSS(d.colour)}</style></head><body>
-<div class="top"><h1>${esc(d.name)}</h1><span class="s">Work &amp; Life Education · ${esc(d.session)}</span></div>
-<div class="name"><div>Name</div><div>Class</div><div>Date</div></div>
-${body}</body></html>`;
+${pages.map(([, body, abs = ""], i) => `<div class="pg"><div class="in">${i === 0 ? `<div class="top"><h1>${esc(d.name)}</h1><span class="s">Work &amp; Life Education · ${esc(d.session)}</span></div>
+<div class="name"><div>Name</div><div>Class</div><div>Date</div></div>` : ""}${body}</div>${abs}
+<div class="foot"><span>${esc(d.name)} · booklet</span><span>Page ${i + 1} of ${pages.length}</span></div></div>`).join("\n")}
+</body></html>`;
+  return { html, map, pages: pages.length };
+}
+
+const wordsGrid = (d, h = 11) => grid(["", "Word and its parts", "What it must mean", "✓ or fix"],
+  d.WORDS.map((w, i) => [i + 1, `${esc(w.w)}<div class="parts">${w.tiles.map(t => `<b>${esc(t[0])}</b> ${esc(t[1])}`).join(" + ")}</div>`, "", ""]),
+  ["5%", "40%", "", "14%"], h);
+const jotGrid = T => grid(["Word", "Meaning", "✓"], T.recall.map(w => [esc(w), "", ""]), ["22%", "", "9%"], 9);
+const exitGrid = T => grid(["", "1st try", "✓ ✗", "Again: only if you got one wrong in that section"], T.exit.map((_, i) => [`Exit ${i + 1}`, "", "", ""]), ["10%", "16%", "9%", ""], 9);
+const extendBox = T => T.extend.map((x, i) => box(T.extend.length > 1 ? `Explore and extend ${i + 1}` : "Explore and extend", x, 4)).join("");
+
+function briefing(d, T) {
+  let k = 0;
+  return T.chunks.map((c, ci) => {
+    const a = c[0] + 1, b = c[c.length - 1] + 1;
+    return box(`Jot ${ci + 1} · briefing slides ${a} to ${b} · screen off`, T.jots[ci], d.id === "purple-lab" && ci === 1 ? 3 : 2) +
+      grid(["", "1st try", "✓ ✗", "Fix: the right answer, and why"], c.map(() => { k++; return [`Q${k}`, "", "", ""]; }), ["8%", "14%", "9%", ""], 8.5);
+  }).join("");
+}
+function task(d) {
+  const purple = d.id === "purple-lab";
+  const marks = purple ? ["did all three things", "partly", "the near-miss"] : ["met the criteria", "partly", "the near-miss"];
+  return (d.SCENARIO ? `<div class="scen">${esc(d.SCENARIO)}</div>` : "") +
+    d.DECODE.map((x, i) => box(`${i + 1}. ${esc(x.w)}`, x.prompt || "Write what it must mean. Name each part, then put the parts together.",
+      purple ? 6 : 5, `<p class="marks">${marks.map(tick).join("")}</p>`)).join("");
+}
+const seededTest = (d, seed) => grid(["Swahili", "English", "List", "✓"], seeded(d, seed).map(x => [esc(x), "", listOf(d, x), ""]), ["28%", "", "10%", "9%"], 7) +
+  `<p class="score"><b>List 1</b> ____ / 10 &nbsp;&nbsp; <b>List 2</b> ____ / 10</p>`;
 
 function labBooklet(d) {
-  const T = LESSONS[d.id], parts = [];
-  const qRows = n => Array.from({ length: n }, (_, i) => [`Q${i + 1}`, "", "", ""]);
-  const jotRows = T.recall.map(w => [esc(w), "", ""]);
-  if (d.id === "study-lab") {
-    parts.push(box("Do now", 3) + `<div class="box"><div class="lab">Prediction</div><p style="padding:2mm 0">${["Reading three times", "Reading once, then recalling", "About the same"].map(tick).join("")}</p></div>`);
-    parts.push(`<div class="two"><div><h2>List 1 recall</h2>${grid(["Swahili", "English", "✓"], d.PAIRS.rec.map(x => [esc(x[0]), "", ""]), ["32%", "", "12%"], 7.6)}</div>
-<div><h2>First test</h2>${grid(["Swahili", "English", "List", "✓"], seeded(d, "first").map(x => [esc(x), "", listOf(d, x), ""]), ["30%", "", "12%", "10%"], 7.6)}
-<p><b>List 1</b> ____ / 10 &nbsp; <b>List 2</b> ____ / 10</p></div></div>`);
-  } else parts.push(box("Do now", d.id === "sleep-lab" ? 3 : 5));
-  parts.push(`<h2${d.id === "study-lab" ? ' class="page"' : ""}>Words</h2>${grid(["", "Word", "What it must mean, from the parts", "✓ or fix"], d.WORDS.map((w, i) => [i + 1, esc(w.w), "", ""]), ["6%", "20%", "", "18%"], 9.5)}`);
-  parts.push(`<h2>Cover and jot 1</h2>${grid(["Word", "Meaning, from memory", "✓"], jotRows, ["22%", "", "10%"], 9)}`);
-  let k = 0;
-  parts.push(`<h2 class="page">Briefing</h2>` + T.chunks.map((c, ci) => box(`Jot ${ci + 1}`, 3) +
-    grid(["", "1st try", "✓ ✗", "Fix: right answer and why"], c.map(() => { k++; return [`Q${k}`, "", "", ""]; }), ["8%", "14%", "9%", ""], 9)).join(""));
+  const T = LESSONS[d.id];
+  const doNow = n => box("Do now", T.doNow, n);
+  const words = h => h2("Words", "Read the parts. Write what each word must mean. Then check and fix.") + wordsGrid(d, h);
+  const cj = n => h2(`Cover and jot ${n}`, "From memory. Then check.") + jotGrid(T);
+  const brief = h2("Briefing", "First try in pen. Then tick or cross, and fix.") + briefing(d, T);
+  const exit = h2("Exit check", "On your own. First try only.") + exitGrid(T);
+  const after = box("After", T.after, d.id === "sleep-lab" ? 2 : 3);
   if (d.id === "sleep-lab") {
-    parts.push(`<h2 class="page">My target</h2>${grid(["", ""], [["Wake time", ""], ["Sleep I need", ""], ["Minutes to fall asleep", ""], ["Sleep I actually get", ""], ["Asleep by", ""], ["Lights out", ""], ["Wind-down", ""], ["Sleep debt by Friday", ""]], ["45%", ""], 9.5)}`);
-  } else {
-    const task = d.id === "purple-lab" ? "Decode an unseen word" : "Work it through";
-    const marks = d.id === "purple-lab" ? ["did all three things", "partly", "the near-miss"] : ["met the criteria", "partly", "the near-miss"];
-    parts.push(`<h2 class="page">${task}</h2>` + d.DECODE.map((x, i) => `<div class="box"><div class="lab">${i + 1}. ${esc(x.w)}</div>${lines(d.id === "purple-lab" ? 5 : 6)}<p style="padding:1mm 0 2mm">${marks.map(tick).join("")}</p></div>`).join(""));
+    const target = h2("My target", "Work back from your wake time.") + grid(null, [
+      ["Wake time", ""], ["Sleep I need", ""], ["Minutes to fall asleep", ""], ["Sleep I actually get", ""],
+      [`Asleep by <span class="f">= wake time − sleep I need</span>`, ""], [`Lights out <span class="f">= asleep by − minutes to fall asleep</span>`, ""],
+      [`Wind-down <span class="f">= lights out − 1 hour</span>`, ""], [`Sleep debt by Friday <span class="f">= (need − get) × 5</span>`, ""]], ["58%", ""], 8.5);
+    const diary = h2("Sleep diary", "Explore and extend. One row each morning for seven nights.") +
+      grid(["Night", "Lights out", "Mins to fall asleep", "Times woken", "Wake time", "Hours slept", "Screens in final hour Y/N", "Caffeine after 3pm Y/N"],
+        [1, 2, 3, 4, 5, 6, 7].map(i => [`Night ${i}`, "", "", "", "", "", "", ""]), ["11%"], 12) +
+      `<p class="f" style="margin:-1mm 0 3mm">Hours slept = wake time − lights out − minutes to fall asleep</p>` +
+      box("1", "What was your average sleep, and how many nights fell inside the 8–10 hour range?", 2) +
+      box("2 · marked", "Compare your minutes to fall asleep on nights with screens in the final hour against nights without. What do your own numbers show, and what would make that comparison stronger evidence?", 5) +
+      box("3", "Name one change for next week, the mechanism it targets (body clock, sleep pressure or environment), and what you expect to see in the diary if it works.", 3);
+    return book(d, [
+      [["Do now", "Words"], doNow(3) + words(14)],
+      [["Cover and jot 1", "Briefing"], cj(1) + brief],
+      [["My target", "Exit check", "Cover and jot 2", "After"], target + exit + cj(2) + after],
+      [["Sleep diary", "Explore and extend"], diary]]);
   }
-  parts.push(`<h2${d.id === "sleep-lab" ? "" : ""}>Exit check</h2>${grid(["", "1st try", "✓ ✗", "Again (if needed)"], T.exit.map((_, i) => [`Exit ${i + 1}`, "", "", ""]), ["10%", "18%", "10%", ""], 9)}`);
-  parts.push(`<h2>Cover and jot 2</h2>${grid(["Word", "Meaning, from memory", "✓"], jotRows, ["22%", "", "10%"], 9)}`);
-  if (d.id === "purple-lab" || d.id === "stress-lab") parts.push(box("After", 4));
-  if (d.id === "study-lab") parts.push(`<h2>Test again</h2>${grid(["Swahili", "English", "List", "✓"], seeded(d, "again").map(x => [esc(x), "", listOf(d, x), ""]), ["28%", "", "10%", "10%"], 8.2)}
-<p><b>List 1</b> ____ / 10 &nbsp; <b>List 2</b> ____ / 10</p>`);
-  if (d.id === "sleep-lab") parts.push(`<h2 class="page">Sleep diary</h2>${grid(["Night", "Lights out", "Mins to fall asleep", "Times woken", "Wake time", "Hours slept", "Screens in final hour Y/N", "Caffeine after 3pm Y/N"],
-    [1, 2, 3, 4, 5, 6, 7].map(i => [`Night ${i}`, "", "", "", "", "", "", ""]), ["11%"], 12)}
-<p style="font-size:8.5pt;color:#555;margin-bottom:3mm">Hours slept = wake time − lights out − minutes to fall asleep</p>
-${box("1. What was your average sleep, and how many nights fell inside the 8–10 hour range?", 2)}
-${box("2. Compare your latency on nights with screens in the final hour against nights without. What do your own numbers show, and what would make that comparison stronger evidence?", 4)}
-${box("3. Name one change for next week, the mechanism it targets (body clock, sleep pressure or environment), and what you expect to see in the diary if it works.", 3)}`);
-  return page(d, parts.join("\n"));
+  const taskName = d.id === "purple-lab" ? "Decode an unseen word" : "Work it through";
+  const taskH = h2(taskName, d.id === "purple-lab" ? "Not taught, but every part was." : "Write all three before you see the criteria.") + task(d);
+  if (d.id === "study-lab") {
+    const pred = `<div class="box"><div class="lab">Prediction</div><div class="q">Which list will you remember better?</div><p class="marks">${["Reading three times", "Reading once, then recalling", "About the same"].map(tick).join("")}</p></div>`;
+    const plan = h2("Explore and extend", esc(T.extend[0])) + grid(["Session", "Day", "How I'll get it out of my head", "How I'll know it's working"],
+      [1, 2, 3].map(i => [i, "", "", ""]), ["10%", "14%", "", "30%"], 22);
+    return book(d, [
+      [["Do now", "List 1 recall"], doNow(2) + pred + h2("List 1 recall", "Screen off. Write the English, then check.") +
+        grid(["Swahili", "English", "✓"], d.PAIRS.rec.map(x => [esc(x[0]), "", ""]), ["30%", "", "9%"], 8.5)],
+      [["First test", "Words"], h2("First test", "Every word. Then score each list.") + seededTest(d, "first") + words(10.5)],
+      [["Cover and jot 1", "Briefing"], cj(1) + brief],
+      [["Work it through", "Exit check"], taskH + exit],
+      [["Test again", "Cover and jot 2"], h2("Test again", "Same words, new order. Don't look back at your first test.") + seededTest(d, "again") + cj(2)],
+      [["After", "Explore and extend"], after + plan]]);
+  }
+  return book(d, [
+    [["Do now", "Words"], doNow(5) + words(13)],
+    [["Cover and jot 1", "Briefing"], cj(1) + brief],
+    [d.id === "purple-lab" ? [taskName, "Exit check"] : [taskName], taskH + (d.id === "purple-lab" ? exit : "")],
+    [["Exit check", "Cover and jot 2", "After", "Explore and extend"], (d.id === "purple-lab" ? "" : exit) + cj(2) + after + extendBox(T)]]);
 }
 const listOf = (d, sw) => d.PAIRS.rec.some(p => p[0] === sw) ? "1" : "2";
 function seeded(d, seed) {
@@ -334,12 +400,22 @@ function seeded(d, seed) {
   return all;
 }
 function redFlagsBooklet(d) {
-  return page(d, `<h2>The sort</h2>${grid(["Card", "My vote G / R", "After the reveal"], d.CARDS.map((c, i) => [`${i + 1}. ${esc(c.who)}`, "", ""]), ["40%", "20%", ""], 8.6)}
-${box("Jot: which turn and talk did the article answer?", 3)}
-<h2 class="page">Video</h2>${d.STOPS.map((s, i) => box(`Stop ${i + 1}`, 2)).join("")}
-<h2 class="page">Tess and Rory</h2>${d.REFLECT.qs.map((q, i) => box(`${i + 1}. ${esc(q)}`, i === 1 ? 5 : 4)).join("")}
-${box(esc(d.REFLECT.priv), 2)}
-<p style="font-size:8.5pt;color:#444">${d.HELP.map(h => `<b>${esc(h[0])}</b> ${esc(h[1])}`).join(" &nbsp;·&nbsp; ")}</p>`);
+  const T = LESSONS[d.id], mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const sort = h2("The sort", "Vote first. Write the real verdict after the reveal.") +
+    grid(["Card", "My vote G / R", "After the reveal"], d.CARDS.map((c, i) => [`${i + 1}. ${esc(c.who)} <span class="f">${esc(c.short)}</span>`, "", ""]), ["46%", "16%", ""], 9);
+  const art = h2("The article") + box("Jot · screen off", "Which turn and talk did the article answer? What did it say?", 4);
+  const video = h2("Video: pause and predict", "One line at each stop, before the next clip.") +
+    d.STOPS.map((s, i) => box(`Stop ${i + 1} · ${mmss(s.a)} to ${mmss(s.b)}`, s.q, 3)).join("");
+  const reflect = h2("Tess and Rory") + `<div class="scen">${esc(d.REFLECT.scenario)}</div>` +
+    d.REFLECT.qs.map((q, i) => box(`${i + 1}`, q, i === 1 ? 4 : 3)).join("");
+  // Tear-off strip: the private box on the front, where to get help on the back.
+  const priv = `<div class="strip"><div class="cut">✂ Tear off along this line and keep this strip. It is not handed in.</div>${box("Private", d.REFLECT.priv.replace(/^Private, not handed in\.\s*/, ""), 4)}</div>`;
+  const help = `<div class="strip"><div class="cut">✂ The back of your private strip. Keep it.</div>${h2("Where to get help")}<table class="help">${d.HELP.map(h => `<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join("")}</table></div>`;
+  return book(d, [
+    [["The sort", "The article"], sort + art],
+    [["Video"], video],
+    [["Tess and Rory", "Private"], reflect, priv],
+    [["Explore and extend", "Where to get help"], extendBox(T), help]]);
 }
 
 /* ================================================================ write */
@@ -354,9 +430,13 @@ ${box(esc(d.REFLECT.priv), 2)}
     const p = m.id === "red-flags" ? redFlagsDeck(d) : labDeck(d);
     await p.writeFile({ fileName: path.join(OUT, `${m.id}-slides.pptx`) });
     const html = path.join(OUT, `${m.id}-booklet.html`);
-    fs.writeFileSync(html, m.id === "red-flags" ? redFlagsBooklet(d) : labBooklet(d));
+    const bk = m.id === "red-flags" ? redFlagsBooklet(d) : labBooklet(d);
+    fs.writeFileSync(html, bk.html);
+    fs.writeFileSync(path.join(OUT, `${m.id}-booklet-pages.json`), JSON.stringify(bk.map, null, 1) + "\n");
     const pg = await browser.newPage();
     await pg.goto("file://" + html);
+    const over = await pg.$$eval(".in", els => els.map((e, i) => e.scrollHeight > e.clientHeight + 1 ? `page ${i + 1} over by ${e.scrollHeight - e.clientHeight}px` : "").filter(Boolean));
+    if (over.length) console.warn(`  ${m.id} booklet: ${over.join(", ")}`);
     await pg.pdf({ path: path.join(OUT, `${m.id}-booklet.pdf`), preferCSSPageSize: true, printBackground: true });
     await pg.close();
     const pages = (fs.readFileSync(path.join(OUT, `${m.id}-booklet.pdf`), "latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
