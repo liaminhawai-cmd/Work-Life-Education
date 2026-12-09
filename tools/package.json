@@ -1,0 +1,6 @@
+{
+  "name": "wle-tools",
+  "private": true,
+  "description": "Builders for the Work & Life Education paper booklets and lesson plans. See tools/README.md.",
+  "dependencies": { "docx": "^9.5.1" }
+}
