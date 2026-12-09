@@ -1,6 +1,5 @@
 // Builds the lesson plans from tools/lesson-plans.js, two forms of the same plan:
 //   lesson-plans/<module>.docx           Word, A4, the department's lesson table,
-//                                        then an answer key read from the module
 //   lesson-plans/<module>-onenote.html   the same table as OneNote-safe HTML (inline
 //                                        styles, plain tables). Open it, press "Copy for
 //                                        OneNote", paste into a OneNote page: the table,
@@ -13,7 +12,7 @@ const fs = require("fs"), path = require("path");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
   LevelFormat, ExternalHyperlink, AlignmentType, PageBreak } = require("docx");
 const { plan, ids, SITE } = require("./lesson-plans");
-const { strip, answerOf, ROOT } = require("./wle-data");
+const { ROOT } = require("./wle-data");
 const OUT = path.join(ROOT, "lesson-plans");
 
 const HEAD_FILL = "7030A0", HEAD_TEXT = "FFC000", PURPLE = "7030A0", LILAC = "E5E0EC", GREY = "5B6669";
@@ -64,26 +63,11 @@ function docxBlocks(label, blocks) {
     if (typeof b === "string") out.push(P(b, { bullet: BULLET_ROWS.includes(label) }));
     else if (b.sub) out.push(P(b.sub, { b: true, color: PURPLE, before: 60, after: 40 }));
     else if (b.note) out.push(P(b.note, { i: true, color: GREY, size: 17, before: 40 }));
+    else if (b.online) out.push(P([run("Online: ", { b: true, color: GREY, size: 17 }), ...runs(b.online, { color: GREY, size: 17 })], { before: 40 }));
     else if (b.keywords) out.push(inner(b.keywords.map(([w, m]) => [w, [P(m, { after: 0 })]]), 1900));
     else if (b.lanes) { out.push(inner(Object.keys(LANE).map(k => [LANE[k], b.lanes[k].map(t => P(t, { bullet: true, after: 30 }))]), 1500)); out.push(P("", { after: 40 })); }
   }
   return out;
-}
-function answerKey(p) {
-  const d = p.module, kids = [new Paragraph({ children: [new PageBreak()] }), P("Answer key", { b: true, size: 28, color: PURPLE, after: 80 }),
-    P(`Full explanations, and the criteria for the written tasks, are on the [answers sheet (PDF)](${p.kit.answers}).`, { after: 120 })];
-  const tbl = (head, rows) => { kids.push(P(head, { b: true, color: PURPLE, before: 120, after: 40 }));
-    kids.push(inner(rows.map(([a, b]) => [a, [P(b, { after: 0 })]]), 1100, W)); };
-  if (d.id === "red-flags") {
-    tbl("The sort: verdicts", d.CARDS.map((c, i) => [`${i + 1}. ${c.who}`, `${d.VERDICT[c.v].lbl}. ${c.why}`]));
-    tbl("Turn and talk: the two ends", d.TALK.map(t => [t.title, `Okay: ${t.ok}  Not okay: ${t.no}`]));
-    return kids;
-  }
-  tbl("Checkpoints", d.SLIDES.map((s, i) => [`Slide ${i + 1}`, answerOf(s.q)]));
-  tbl("Word builders", d.WORDS.map((w, i) => [String(i + 1), `${w.w} = ${w.tiles.map(t => t[0]).join(" + ")}`]));
-  d.AUDIT.forEach((a, si) => tbl(`Audit, section ${si + 1}: ${a.title}`, [
-    ...a.itemsA.map((q, k) => [`${si + 1}.${k + 1}`, answerOf(q)]), ...a.itemsB.map((q, k) => [`${si + 1}.${k + 1}B`, answerOf(q)])]));
-  return kids;
 }
 function docx(p) {
   const [left, right] = p.title.split(" - ");
@@ -99,7 +83,7 @@ function docx(p) {
       style: { paragraph: { indent: { left: 300, hanging: 200 } } } }] }] },
     sections: [{ properties: { page: { size: { width: PW, height: PH }, margin: { top: MARG, right: MARG, bottom: MARG, left: MARG } } },
       children: [P("Work & Life Education · Year 10", { color: GREY, size: 16, after: 60 }),
-        new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [LW, CW], rows }), ...answerKey(p)] }] });
+        new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [LW, CW], rows })] }] });
 }
 
 /* ============================================================== OneNote HTML */
@@ -120,6 +104,7 @@ function htmlBlocks(label, blocks) {
     flush();
     if (b.sub) out.push(`<p style="${F};margin:6px 0 3px;color:#${PURPLE}"><b>${esc(b.sub)}</b></p>`);
     else if (b.note) out.push(hp(b.note, `color:#${GREY};font-style:italic;font-size:9.5pt;margin-top:4px`));
+    else if (b.online) out.push(hp(`**Online:** ${b.online}`, `color:#${GREY};font-size:9.5pt;margin-top:4px`));
     else if (b.keywords) out.push(hinner(b.keywords.map(([w, m]) => [w, hp(m, "margin:0")]), 150));
     else if (b.lanes) out.push(hinner(Object.keys(LANE).map(k => [LANE[k], ul(b.lanes[k])]), 120));
   }
@@ -129,25 +114,10 @@ function htmlBlocks(label, blocks) {
 function onenote(p) {
   const [left, right] = p.title.split(" - ");
   const d = p.module;
-  let key = "";
-  const ktab = (head, rows) => key += `<p style="${F};margin:10px 0 3px;color:#${PURPLE}"><b>${esc(head)}</b></p>` +
-    hinner(rows.map(([a, b]) => [a, hp(b, "margin:0")]), 90, 740);
-  if (d.id === "red-flags") {
-    ktab("The sort: verdicts", d.CARDS.map((c, i) => [`${i + 1}. ${c.who}`, `${d.VERDICT[c.v].lbl}. ${c.why}`]));
-    ktab("Turn and talk: the two ends", d.TALK.map(t => [t.title, `Okay: ${t.ok}  Not okay: ${t.no}`]));
-  } else {
-    ktab("Checkpoints", d.SLIDES.map((s, i) => [`Slide ${i + 1}`, answerOf(s.q)]));
-    ktab("Word builders", d.WORDS.map((w, i) => [String(i + 1), `${w.w} = ${w.tiles.map(t => t[0]).join(" + ")}`]));
-    d.AUDIT.forEach((a, si) => ktab(`Audit, section ${si + 1}: ${a.title}`, [
-      ...a.itemsA.map((q, k) => [`${si + 1}.${k + 1}`, answerOf(q)]), ...a.itemsB.map((q, k) => [`${si + 1}.${k + 1}B`, answerOf(q)])]));
-  }
   const body = `<table style="border-collapse:collapse;width:760px">
 <tr>${td(`<p style="${F};margin:0;text-align:center;color:#${HEAD_TEXT}"><b>${esc(left)}</b></p>`, HEAD_FILL, 170)}${td(`<p style="${F};margin:0;text-align:center;color:#${HEAD_TEXT}"><b>${esc(right)}</b></p>`, HEAD_FILL, 590)}</tr>
 ${p.rows.map(([label, kind, blocks]) => `<tr>${td(`<p style="${F};margin:0"><b>${esc(label)}</b></p>`, TINT[kind][0], 170)}${td(htmlBlocks(label, blocks), TINT[kind][1], 590)}</tr>`).join("\n")}
-</table>
-<p style="${F};margin:18px 0 4px;color:#${PURPLE};font-size:14pt"><b>Answer key</b></p>
-${hp(`Full explanations, and the criteria for the written tasks, are on the [answers sheet (PDF)](${p.kit.answers}).`)}
-${key}`;
+</table>`;
   return { body, page: `<!DOCTYPE html>
 <!-- Generated by Work-Life-Education/tools/build-lesson-plans.js from tools/lesson-plans.js and ${d.id}/index.html. Edit those, not this file. -->
 <html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.title)} · OneNote lesson plan</title>
