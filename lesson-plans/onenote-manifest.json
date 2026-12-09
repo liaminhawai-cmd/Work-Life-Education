@@ -1,27 +1,52 @@
 [
  {
-  "title": "Session 5 - Sleep Lab",
+  "title": "Session 5 - Sleep Lab: online module",
   "level": 1,
-  "html": "lesson-plans/sleep-lab-onenote-fragment.html"
+  "html": "lesson-plans/sleep-lab-online-onenote-fragment.html"
  },
  {
-  "title": "Session 6 - Purple Lab",
+  "title": "Session 5 - Sleep Lab: paper booklet",
   "level": 1,
-  "html": "lesson-plans/purple-lab-onenote-fragment.html"
+  "html": "lesson-plans/sleep-lab-paper-onenote-fragment.html"
  },
  {
-  "title": "Session 10 - Red Flag, Red Light",
+  "title": "Session 6 - Purple Lab: online module",
   "level": 1,
-  "html": "lesson-plans/red-flags-onenote-fragment.html"
+  "html": "lesson-plans/purple-lab-online-onenote-fragment.html"
  },
  {
-  "title": "Session 11 - Stress Lab",
+  "title": "Session 6 - Purple Lab: paper booklet",
   "level": 1,
-  "html": "lesson-plans/stress-lab-onenote-fragment.html"
+  "html": "lesson-plans/purple-lab-paper-onenote-fragment.html"
  },
  {
-  "title": "Session 12 - Study Lab",
+  "title": "Session 10 - Red Flag, Red Light: online module",
   "level": 1,
-  "html": "lesson-plans/study-lab-onenote-fragment.html"
+  "html": "lesson-plans/red-flags-online-onenote-fragment.html"
+ },
+ {
+  "title": "Session 10 - Red Flag, Red Light: paper booklet",
+  "level": 1,
+  "html": "lesson-plans/red-flags-paper-onenote-fragment.html"
+ },
+ {
+  "title": "Session 11 - Stress Lab: online module",
+  "level": 1,
+  "html": "lesson-plans/stress-lab-online-onenote-fragment.html"
+ },
+ {
+  "title": "Session 11 - Stress Lab: paper booklet",
+  "level": 1,
+  "html": "lesson-plans/stress-lab-paper-onenote-fragment.html"
+ },
+ {
+  "title": "Session 12 - Study Lab: online module",
+  "level": 1,
+  "html": "lesson-plans/study-lab-online-onenote-fragment.html"
+ },
+ {
+  "title": "Session 12 - Study Lab: paper booklet",
+  "level": 1,
+  "html": "lesson-plans/study-lab-paper-onenote-fragment.html"
  }
 ]

@@ -12,10 +12,10 @@ const SITE = "https://liaminhawai-cmd.github.io/Work-Life-Education/";
 const need = (d, extra = []) => [
   `Slides: [${d.name} slides](/paper/${d.id}-slides.pptx)`,
   `Booklet: [${d.name} booklet (PDF)](/paper/${d.id}-booklet.pdf)`,
-  `Or online: [${d.name}](/${d.id}/)`, ...extra, "Pen"];
+  ...extra, "Pen"];
 const kw = (d, names) => ({ keywords: names.map(n => { const w = d.WORDS.find(x => x.w.toLowerCase() === n.toLowerCase()); return [w.w, w.meaning]; }) });
 const words = (a, b) => [
-  `Look at the parts of each word on the slides. Write what each word must mean. (Booklet: Words. Online: Step 1.)`,
+  `Look at the parts of each word on the slides. Write what each word must mean. (Booklet: Words.)`,
   "Check the meanings, and fix any you got wrong.",
   `Cover and jot: the screen shows ${a}. Write what each one means from memory, then check.`];
 let Q = 0;
@@ -36,7 +36,7 @@ const PLANS = {
       round(4, 6, "how do you work out social jetlag? Write the steps."),
       round(7, 9, "three questions to ask about any sleep claim.")] }]],
     ["Apply", "apply", ["**Find your target**", { ol: [
-      "Open My target in your booklet. (Online: Step 4.)",
+      "Open My target in your booklet.",
       "Write your wake time, the sleep you need, and the minutes you take to fall asleep.",
       "Work back: asleep by, then lights out, then wind-down.",
       "Write your sleep debt by Friday: the nightly shortfall × 5.",
@@ -63,7 +63,7 @@ const PLANS = {
       round(3, 5, "what happened in 1969, 1975, 1978, 1990 and 1997?"),
       round(6, 8, "one thing a bystander can do, and one thing never to do.")] }]],
     ["Apply", "apply", ["**Decode an unseen word**", { ol: [
-      "Open Decode in your booklet. (Online: Step 4.) Your teacher has not taught you these two words.",
+      "Open Decode in your booklet. Your teacher has not taught you these two words.",
       "For each word, write what it must mean. Name each part, then put the parts together.",
       "Look at the criteria. Tick _did all three things_, _partly_ or _the near-miss_.",
       "Do the four exit questions on your own. First try only.",
@@ -75,7 +75,7 @@ const PLANS = {
   ] }),
 
   "red-flags": d => ({ title: "Session 10 - Red Flag, Red Light", rows: [
-    ["You will need", "plain", [`Slides: [${d.name} slides](/paper/${d.id}-slides.pptx)`, `Booklet: [${d.name} booklet (PDF)](/paper/${d.id}-booklet.pdf)`, `Or the class page: [${d.name}](/${d.id}/)`, "Pen"]],
+    ["You will need", "plain", [`Slides: [${d.name} slides](/paper/${d.id}-slides.pptx)`, `Booklet: [${d.name} booklet (PDF)](/paper/${d.id}-booklet.pdf)`, "Pen"]],
     ["Learning intention", "plain", { ul: ["To tell healthy, unhealthy and unsafe behaviour apart, and know where to get help"] }],
     ["I will be successful when:", "plain", { ul: ["I can sort a behaviour as a green flag, false red flag, red flag or red light, and say why",
       "I can explain how the same early behaviour could come from someone keen or someone manipulative", "I can name two places to get help"] }],
@@ -116,7 +116,7 @@ const PLANS = {
       round(4, 6, "write the 8 steps in order."),
       round(7, 9, "two things to do in the exam room.")] }]],
     ["Apply", "apply", ["**Work it through**", { ol: [
-      "Open Work it through in your booklet. (Online: Step 4.) Read about Jayden's week.",
+      "Open Work it through in your booklet. Read about Jayden's week.",
       "Split his week into what he can control and what he can't. Give at least two of each.",
       "Pick one thing he can control. Take it through the steps.",
       "Write what Jayden could say to himself about the group chat, using one of the three strategies.",
@@ -148,7 +148,7 @@ const PLANS = {
       round(7, 9, "how do you fix highlighting?"),
       ...words("five of the words", "")] }]],
     ["Apply", "apply", ["**Work it through**", { ol: [
-      "Open Work it through in your booklet. (Online: Step 5.) Read about Alex's study plan.",
+      "Open Work it through in your booklet. Read about Alex's study plan.",
       "Explain why Alex might not be ready.",
       "Rewrite Alex's week, starting Monday. Use the same three hours.",
       "Plan a real test you have coming up: when, what you will do, and how you will know it's working.",
@@ -161,5 +161,81 @@ const PLANS = {
   ] })
 };
 
-function plan(id) { const d = load(id); const p = PLANS[id](d); p.module = d; return p; }
-module.exports = { plan, SITE, ids: Object.keys(PLANS) };
+
+/* ---------- the online module versions: same lesson, run from the module ---------- */
+const steps = (d, o) => [
+  `Open [${d.name}](/${d.id}/). ${o.openStep}`,
+  `Step ${o.n.words}, The word list: read each word. Look at the parts: prefix, root, suffix. Click “I've read them all”.`,
+  `Step ${o.n.brief}, The briefing: watch the ${d.SLIDES.length} slides. Your teacher presents.`,
+  `Do the checkpoints, one question per slide. Get one wrong and you go back to that slide and read it again. The question comes back later. Your first try is what goes on your report.`,
+  `Step ${o.n.build}, Word builders: build each word from its parts. Some tiles belong to other words. Aim for every word clean.`];
+const audit = o => `Step ${o.n.audit}, ${o.auditName}: two sections of five. Under 80% on a section gives you a reteach, then a fresh set. Read the reteach before you start the fresh set.`;
+const ONLINE = {
+  "sleep-lab": d => { const o = { n: { words: 1, brief: 2, build: 3, audit: 5 }, auditName: "Sleep audit", openStep: "Start at Step 1." };
+    return [["You will need", "plain", [`Online: [${d.name}](/${d.id}/)`, "Laptop or tablet", "Exercise book"]],
+    ["Engage", "engage", ["**Discuss**", "“I'm fine on six hours.” How would you know?", { ul: ["Write your answer in your exercise book.", "Share it with a partner.", "Keep it. Slide 4 answers it."] }]],
+    ["Develop and Discover", "develop", [{ ol: steps(d, o) }]],
+    ["Apply", "apply", ["**Find your target**", { ol: ["Step 4, Find your target: enter the time you wake up, the sleep you need, the minutes you take to fall asleep and the sleep you get now.",
+      "Read your lights-out time and your sleep debt by Friday. Click Lock this in.", audit(o)] }]],
+    ["Explore and extend", "apply", [{ ul: ["Report and sleep diary: print the diary page and fill in one row each morning for seven nights.",
+      "Answer the three diary questions next lesson. Question 2 is the one that is marked: what do your numbers show, and what would make the comparison stronger evidence?"] }]],
+    ["Review and reflect:", "review", ["Open the Report. Enter your name and ID. Print it or show your teacher.",
+      "How many checkpoints did you get right first time? Which one sent you back?", "Turn and talk: “I'm fine on six hours.” What would you say now?"]]]; },
+  "purple-lab": d => { const o = { n: { words: 1, brief: 2, build: 3, audit: 5 }, auditName: "Evidence audit", openStep: "Before anything else, write what LGBTQIA+ stands for and means, letter by letter, as far as you can get. Guesses are fine. Click “That's my best guess”." };
+    return [["You will need", "plain", [`Online: [${d.name}](/${d.id}/)`, "Laptop or tablet"]],
+    ["Engage", "engage", ["**Before**", "The module opens on a box. Write what LGBTQIA+ stands for and means, letter by letter.", { ul: ["Guesses are fine. This is not marked.", "It comes back on your report next to what you know at the end."] }]],
+    ["Develop and Discover", "develop", [{ ol: steps(d, o).slice(1) }]],
+    ["Apply", "apply", ["**Decode an unseen word**", { ol: ["Step 4, Decode: you were not taught these two words.",
+      "For each word, write what it must mean. Name each part, then put the parts together.", "Click Show the criteria. Mark your own answer: did all three things, partly, or the near-miss.", audit(o)] }]],
+    ["Explore and extend", "apply", [{ ul: ["The 2017 survey: 61.6% voted yes, and distress also went up during the campaign. Why are both true?",
+      "Supportive schools go with better mental health. List two other things that could explain it."] }]],
+    ["Review and reflect:", "review", ["Open the Report. Enter your name and ID. Print it or show your teacher.",
+      "Look at your Before beside your scores. What changed?"]]]; },
+  "stress-lab": d => { const o = { n: { words: 1, brief: 2, build: 3, audit: 5 }, auditName: "Stress audit", openStep: "Before anything else, list everything someone your age could do when stress gets too much. Click “That's my list”." };
+    return [["You will need", "plain", [`Online: [${d.name}](/${d.id}/)`, "Laptop or tablet"]],
+    ["Engage", "engage", ["**Before**", "The module opens on a box. List everything someone your age could do when stress gets too much.", { ul: ["Write as many as you can.", "It comes back on your report."] }]],
+    ["Develop and Discover", "develop", [{ ol: steps(d, o).slice(1) }]],
+    ["Apply", "apply", ["**Work it through**", { ol: ["Step 4, Work it through: read about Jayden's week.",
+      "Write three answers: what he can and can't control, one problem taken through the steps, and what he could say to himself about the group chat.",
+      "The criteria open once you have written something. Mark your own answers.", audit(o)] }]],
+    ["Explore and extend", "apply", [{ ul: ["Swap answers with a partner. Does their first step in problem solve have something Jayden could do today?",
+      "Take a real problem of your own through steps 1 to 6. You don't have to share it."] }]],
+    ["Review and reflect:", "review", ["Open the Report. Enter your name and ID. Click Copy row for class sheet and paste it into the shared sheet.",
+      "Look at your Before list on the report. What would you add now?"]]]; },
+  "study-lab": d => { const o = { n: { words: 3, brief: 2, build: 4, audit: 6 }, auditName: "Study audit" };
+    return [["You will need", "plain", [`Online: [${d.name}](/${d.id}/)`, "Laptop or tablet", "Paper and pen"]],
+    ["Engage", "engage", ["**The experiment**", { ol: ["Open Study Lab. Step 1, The experiment: write how you usually study. Tick your prediction.",
+      "Close your laptop. Your teacher runs the lists on the projector. List 1 is read once, recalled on paper and checked. List 2 is read three times.",
+      "Count backwards from 300 in threes.", "Open your laptop. Click Test now and write the English for every word.",
+      "Don't look at the Swahili words again before the end of the lesson."] }]],
+    ["Develop and Discover", "develop", [{ ol: [`Step 2, The briefing: watch the ${d.SLIDES.length} slides. Your teacher presents.`,
+      "Do the checkpoints, one question per slide. Get one wrong and you go back to that slide and read it again. The question comes back later.",
+      "Step 3, The word list: read each word. Look at the parts: prefix, root, suffix.", "Step 4, Word builders: build each word from its parts. Some tiles belong to other words."] }]],
+    ["Apply", "apply", ["**Work it through**", { ol: ["Step 5, Work it through: read about Alex's study plan.",
+      "Write three answers: why Alex might not be ready, Alex's week rewritten with the same three hours, and a plan for a real test of your own.",
+      "The criteria open once you have written something. Mark your own answers.", audit(o)] }]],
+    ["Explore and extend", "apply", [{ ul: ["Pick a subject you find hard. Plan three study sessions over the week. Write what you will do to get it out of your head in each one."] }]],
+    ["Review and reflect:", "review", ["Step 7, Test again: the same words in a new order. Compare with your first test.",
+      "Which list won this time? Is it the same as before? What might a test next week show?",
+      "Open the Report. Enter your name and ID. Click Copy row for class sheet and paste it into the shared sheet."]]]; },
+  "red-flags": d => [["You will need", "plain", [`Online: [${d.name}](/${d.id}/), on the projector. You don't need a device.`, "Exercise book"]],
+    ["Engage", "engage", ["**Agreement**", "Read our agreement for this topic. Show your hand if you agree to it.", "**The sort**",
+      { ol: ["Your teacher shows each card on the projector.", "Write G or R in your exercise book before the class votes.", "After the reveal, write the real verdict. Which cards changed your mind?"] }]],
+    ["Develop and Discover", "develop", [{ ol: ["Turn and talk, seven times. For each one, where does it change? Think about how long, how often, why, and how it leaves the other person feeling.",
+      "Read the article with your teacher. Look for the under-18 rule.", "Stop and jot: which turn and talk did the article answer? What did it say?"] }]],
+    ["Apply", "apply", ["**Video: pause and predict**", { ol: ["Watch each clip. Your teacher stops it at the question.", "Write one line in your exercise book before the next clip. Don't wait for someone else's answer.", "Stop 3: is it a red flag or a red light now? What has changed?"] }]],
+    ["Explore and extend", "apply", [{ ul: ["Write two possible replies from Rory: one from someone who's just keen, and one that's a red flag or red light. What is the main difference?"] }]],
+    ["Review and reflect:", "review", [{ ol: ["Read about Tess and Rory. Your teacher prints the reflection sheet for you. Answer the three questions.",
+      "Question 3: use one idea from the article and one from the video.", "Write the private box. It is not handed in.", "Find the help slide. Write down two places you could go."] }]]]
+};
+
+function plan(id, mode) {
+  const d = load(id), p = PLANS[id](d);
+  if (mode === "online") {
+    const keep = p.rows.slice(1, 5);            // intention, success criteria, keywords, focus
+    p.rows = [ONLINE[id](d)[0], ...keep, ...ONLINE[id](d).slice(1)];
+    p.title = p.title + ": online module";
+  } else p.title = p.title + ": paper booklet";
+  p.mode = mode; p.module = d; return p;
+}
+module.exports = { plan, SITE, ids: Object.keys(PLANS), modes: ["online", "paper"] };

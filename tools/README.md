@@ -8,8 +8,8 @@ below and rebuild; never edit the output.
 | `wle-data.js` | Reads each module's content straight out of `<module>/index.html`. Nothing is retyped. |
 | `paper-lessons.js` | The only hand-written part of the paper version: one-line slide cues, stop-and-jot and turn-and-talk prompts, the recall words, the exit questions. |
 | `build-paper.js` | `paper/<module>-slides.pptx` (the lesson, answers on reveal slides, full module text in the notes) and `paper/<module>-booklet.pdf` (only the spaces students write in). |
-| `lesson-plans.js` | One short plan per module in the department lesson table, with one "Online" line per band. |
-| `build-lesson-plans.js` | Writes each plan as Word (`.docx`) and as a OneNote page (`-onenote.html`, with a Copy for OneNote button). |
+| `lesson-plans.js` | Two short plans per module in the department lesson table: one for the online module, one for the paper booklet and slides. Student-facing steps, no timings. |
+| `build-lesson-plans.js` | Writes each plan as Word (`<id>-online.docx`, `<id>-paper.docx`) and as a OneNote page (`-onenote.html`, with a Copy for OneNote button). |
 
 ```
 cd tools && npm install && cd ..

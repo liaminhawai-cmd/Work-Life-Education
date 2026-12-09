@@ -11,7 +11,7 @@
 const fs = require("fs"), path = require("path");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
   LevelFormat, ExternalHyperlink, AlignmentType, PageBreak } = require("docx");
-const { plan, ids, SITE } = require("./lesson-plans");
+const { plan, ids, modes, SITE } = require("./lesson-plans");
 const { ROOT } = require("./wle-data");
 const OUT = path.join(ROOT, "lesson-plans");
 
@@ -131,7 +131,7 @@ ${p.rows.map(([label, kind, blocks]) => `<tr>${td(`<p style="${F};margin:0"><b>$
 .bar button.p{background:#7030A0;color:#fff}.bar .s{font-size:13px;color:#2f6a3e}
 #plan{background:#fff;margin:16px auto;padding:20px;width:fit-content;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 @media print{.bar{display:none}#plan{box-shadow:none;margin:0;padding:0}}</style></head>
-<body><div class="bar"><button class="p" id="copy" type="button">Copy for OneNote</button><a href="${esc(SITE + "lesson-plans/" + d.id + ".docx")}">Word copy</a><a href="${esc(SITE)}">Work &amp; Life Education</a><span class="s" id="st" role="status"></span></div>
+<body><div class="bar"><button class="p" id="copy" type="button">Copy for OneNote</button><a href="${esc(SITE + "lesson-plans/" + d.id + "-" + p.mode + ".docx")}">Word copy</a><a href="${esc(SITE)}">Work &amp; Life Education</a><span class="s" id="st" role="status"></span></div>
 <div id="plan">${body}</div>
 <script>
 document.getElementById("copy").addEventListener("click", async () => {
@@ -154,16 +154,16 @@ document.getElementById("copy").addEventListener("click", async () => {
   const only = process.argv.slice(2);
   fs.mkdirSync(OUT, { recursive: true });
   const manifest = [];
-  for (const id of ids) {
+  for (const id of ids) for (const mode of modes) {
     if (only.length && !only.includes(id)) continue;
-    const p = plan(id);
+    const p = plan(id, mode), name = `${id}-${mode}`;
     const buf = await Packer.toBuffer(docx(p));
-    fs.writeFileSync(path.join(OUT, `${id}.docx`), buf);
+    fs.writeFileSync(path.join(OUT, `${name}.docx`), buf);
     const on = onenote(p);
-    fs.writeFileSync(path.join(OUT, `${id}-onenote.html`), on.page);
-    fs.writeFileSync(path.join(OUT, `${id}-onenote-fragment.html`), `<html><body>${on.body}</body></html>`);
-    manifest.push({ title: p.title, level: 1, html: `lesson-plans/${id}-onenote-fragment.html` });
-    console.log(`${id}: docx ${buf.length} bytes, onenote ${on.page.length} chars`);
+    fs.writeFileSync(path.join(OUT, `${name}-onenote.html`), on.page);
+    fs.writeFileSync(path.join(OUT, `${name}-onenote-fragment.html`), `<html><body>${on.body}</body></html>`);
+    manifest.push({ title: p.title, level: 1, html: `lesson-plans/${name}-onenote-fragment.html` });
+    console.log(name);
   }
   if (!only.length) fs.writeFileSync(path.join(OUT, "onenote-manifest.json"), JSON.stringify(manifest, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });
