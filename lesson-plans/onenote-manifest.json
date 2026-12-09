@@ -10,6 +10,11 @@
   "html": "lesson-plans/purple-lab-onenote-fragment.html"
  },
  {
+  "title": "Session 10 - Red Flag, Red Light",
+  "level": 1,
+  "html": "lesson-plans/red-flags-onenote-fragment.html"
+ },
+ {
   "title": "Session 11 - Stress Lab",
   "level": 1,
   "html": "lesson-plans/stress-lab-onenote-fragment.html"
@@ -18,10 +23,5 @@
   "title": "Session 12 - Study Lab",
   "level": 1,
   "html": "lesson-plans/study-lab-onenote-fragment.html"
- },
- {
-  "title": "Session 10 - Red Flag, Red Light",
-  "level": 1,
-  "html": "lesson-plans/red-flags-onenote-fragment.html"
  }
 ]

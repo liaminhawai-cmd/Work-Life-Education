@@ -48,7 +48,7 @@ const runs = (s, o = {}) => tokens(s).map(k => k.link
   ? new ExternalHyperlink({ link: k.link, children: [new TextRun({ text: k.t, font: FONT, size: o.size || SZ, color: "0563C1", underline: {} })] })
   : run(k.t, { ...o, b: o.b || k.b, i: o.i || k.i }));
 const P = (s, o = {}) => new Paragraph({ children: typeof s === "string" ? runs(s, o) : s, spacing: { before: o.before || 0, after: o.after ?? 60 },
-  alignment: o.align, numbering: o.bullet ? { reference: "dots", level: 0 } : undefined });
+  alignment: o.align, indent: o.indent, numbering: o.bullet ? { reference: "dots", level: 0 } : undefined });
 const cellOf = (kids, w, fill, pad = 70) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders,
   shading: { type: ShadingType.CLEAR, color: "auto", fill }, margins: { top: pad, bottom: pad, left: 110, right: 110 },
   children: kids.length ? kids : [P("")] });
@@ -62,6 +62,8 @@ function docxBlocks(label, blocks) {
   for (const b of blocks) {
     if (typeof b === "string") out.push(P(b, { bullet: BULLET_ROWS.includes(label) }));
     else if (b.sub) out.push(P(b.sub, { b: true, color: PURPLE, before: 60, after: 40 }));
+    else if (b.ol) b.ol.forEach((t, i) => out.push(P(`${i + 1}.\t${t}`, { after: 30, indent: { left: 360, hanging: 300 } })));
+    else if (b.ul) b.ul.forEach(t => out.push(P(t, { bullet: true, after: 30 })));
     else if (b.note) out.push(P(b.note, { i: true, color: GREY, size: 17, before: 40 }));
     else if (b.online) out.push(P([run("Online: ", { b: true, color: GREY, size: 17 }), ...runs(b.online, { color: GREY, size: 17 })], { before: 40 }));
     else if (b.keywords) out.push(inner(b.keywords.map(([w, m]) => [w, [P(m, { after: 0 })]]), 1900));
@@ -103,6 +105,8 @@ function htmlBlocks(label, blocks) {
     if (typeof b === "string") { pending.push(b); continue; }
     flush();
     if (b.sub) out.push(`<p style="${F};margin:6px 0 3px;color:#${PURPLE}"><b>${esc(b.sub)}</b></p>`);
+    else if (b.ol) out.push(`<ol style="margin:0 0 4px 22px;padding:0">${b.ol.map(t => `<li style="${F};margin:0 0 3px">${htmlRuns(t)}</li>`).join("")}</ol>`);
+    else if (b.ul) out.push(ul(b.ul));
     else if (b.note) out.push(hp(b.note, `color:#${GREY};font-style:italic;font-size:9.5pt;margin-top:4px`));
     else if (b.online) out.push(hp(`**Online:** ${b.online}`, `color:#${GREY};font-size:9.5pt;margin-top:4px`));
     else if (b.keywords) out.push(hinner(b.keywords.map(([w, m]) => [w, hp(m, "margin:0")]), 150));
