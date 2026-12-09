@@ -15,6 +15,8 @@
     --accent:#39407e; --accent-deep:#282e60; --accent-soft:#e6e7f3;
     --gold:#8b681e; --gold-soft:#f6e7c2;
     --correct:#2f6a3e; --wrong:#a83232; --okbg:#eef5ee; --badbg:#f7ecec;
+    --m-pre:#2d5fa8; --m-root:#a8442e; --m-suf:#2e7a57;
+    --m-pre-bg:#e6edf7; --m-root-bg:#f6e6e0; --m-suf-bg:#e2f1ea;
     --shadow:0 1px 2px rgba(31,31,31,.05),0 4px 14px rgba(31,31,31,.06);
   }
   @media (prefers-color-scheme:dark){
@@ -24,6 +26,8 @@
       --accent:#98a2e8; --accent-deep:#b4bcf2; --accent-soft:#232744;
       --gold:#dcb355; --gold-soft:#372c11;
       --correct:#6cc389; --wrong:#ef8a80; --okbg:#16301f; --badbg:#381d1b;
+      --m-pre:#8fb4ee; --m-root:#eb9a7e; --m-suf:#83cba6;
+      --m-pre-bg:#1c2a40; --m-root-bg:#3a2119; --m-suf-bg:#173025;
       --shadow:0 1px 2px rgba(0,0,0,.45);
     }
   }
@@ -33,6 +37,8 @@
     --accent:#98a2e8; --accent-deep:#b4bcf2; --accent-soft:#232744;
     --gold:#dcb355; --gold-soft:#372c11;
     --correct:#6cc389; --wrong:#ef8a80; --okbg:#16301f; --badbg:#381d1b;
+    --m-pre:#8fb4ee; --m-root:#eb9a7e; --m-suf:#83cba6;
+    --m-pre-bg:#1c2a40; --m-root-bg:#3a2119; --m-suf-bg:#173025;
     --shadow:0 1px 2px rgba(0,0,0,.45);
   }
 
@@ -116,39 +122,68 @@
   body.present .slidewrap .pts div{font-size:clamp(16px,1.5vw,25px)}
   body.present .pull{font-size:clamp(17px,1.6vw,27px)}
 
-  /* ---------- word builder ---------- */
-  .buildword{font-family:Georgia,serif;font-size:20px;text-align:center;margin-bottom:4px;color:var(--muted)}
-  .slots,.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
-  .slot{min-width:78px;min-height:46px;border:2px dashed var(--line);border-radius:8px;
-        display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
-        padding:6px 10px;background:var(--bg)}
-  .slot.filled{border-style:solid;border-color:var(--correct);background:var(--okbg);color:var(--correct)}
-  .tile{padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);
-        font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
-  .tile:hover:not(:disabled){border-color:var(--accent)}
-  .tile:disabled{opacity:.32;cursor:default}
-  .tile.shake{animation:shake .3s;border-color:var(--wrong);color:var(--wrong)}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-  @media (prefers-reduced-motion:reduce){ .tile.shake{animation:none} }
-  .glosses{margin:10px auto;max-width:560px;font-size:13px;color:var(--muted);line-height:1.75;text-align:center}
-  .glosses b{color:var(--ink)}
-  .reveal{border:1px solid var(--correct);background:var(--okbg);border-radius:10px;padding:14px 16px;
-          margin:14px 0;font-size:14.5px;line-height:1.6;display:none}
-  .reveal.show{display:block}
-  .buildprog{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:14px}
-  .bdot{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
-  .bdot.done{background:var(--correct);border-color:var(--correct)}
-  .bdot.now{border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 2px rgba(57,64,126,.25)}
+  /* ---------- board builder (from the Year 7 vocab hub) ---------- */
+  .boardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .boardhead h2{margin:0}
+  .boardhead .mlegend{margin:0;padding:6px 12px}
+  .mbank{background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;padding:12px;margin-bottom:10px;
+         position:sticky;top:6px;z-index:5}
+  .mgroup{margin-bottom:8px} .mgroup:last-child{margin-bottom:0}
+  .glabel{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+  .glabel.prefix{color:var(--m-pre)} .glabel.root{color:var(--m-root)} .glabel.suffix{color:var(--m-suf)}
+  .mtiles{display:flex;flex-wrap:wrap;gap:7px}
+  .mtile{border:1.5px solid;border-radius:9px;padding:7px 12px;display:inline-flex;flex-direction:column;align-items:center;
+         gap:1px;cursor:grab;touch-action:none;user-select:none;font:inherit;line-height:1.2}
+  .mtile .mm{font-weight:800;font-size:16px} .mtile .gl{font-size:10.5px;opacity:.85}
+  .mtile.prefix{color:var(--m-pre);background:var(--m-pre-bg);border-color:var(--m-pre)}
+  .mtile.root{color:var(--m-root);background:var(--m-root-bg);border-color:var(--m-root)}
+  .mtile.suffix{color:var(--m-suf);background:var(--m-suf-bg);border-color:var(--m-suf)}
+  .mtile.sel{outline:3px solid var(--ink);outline-offset:2px}
+  .mtile.dragging{opacity:.35}
+  .drag-ghost{position:fixed;transform:translate(-50%,-50%);z-index:999;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .wtable{display:flex;flex-direction:column;gap:9px}
+  .wrow{display:flex;align-items:center;gap:12px;border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;
+        background:var(--paper);transition:opacity .3s,transform .3s}
+  .wrow.wrong{animation:shake .3s;border-color:var(--wrong)}
+  .wrow.done{border-color:var(--correct);background:var(--okbg)}
+  .wrow.gone{opacity:0;transform:translateX(40px)}
+  .wmean{flex:1 1 46%;min-width:190px;font-size:14.5px;line-height:1.45}
+  .wmean .pos{color:var(--muted);font-style:italic;font-size:12.5px}
+  .wslots{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .wjoin{color:var(--muted);font-weight:700}
+  .wslot{min-width:62px;min-height:46px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;
+         justify-content:center;padding:4px 8px;background:var(--bg);cursor:pointer;font:inherit;color:var(--ink)}
+  .wslot .ph{color:var(--muted);font-size:10.5px;letter-spacing:.3px}
+  .wslot .mm{font-weight:800;font-size:15px}
+  .wslot.over{border-color:var(--ink);background:var(--paper)}
+  .wslot.filled{border-style:solid}
+  .wslot.filled.prefix{border-color:var(--m-pre);background:var(--m-pre-bg);color:var(--m-pre)}
+  .wslot.filled.root{border-color:var(--m-root);background:var(--m-root-bg);color:var(--m-root)}
+  .wslot.filled.suffix{border-color:var(--m-suf);background:var(--m-suf-bg);color:var(--m-suf)}
+  .wbuilt{flex:1 1 46%;min-width:190px;text-align:right;display:none}
+  .wrow.done .wslots{display:none} .wrow.done .wbuilt{display:block}
+  .wbuilt .wname{font-family:Georgia,serif;font-weight:700;font-size:19px}
+  .wbuilt .wname .mp{color:var(--m-pre)} .wbuilt .wname .mr{color:var(--m-root)} .wbuilt .wname .ms{color:var(--m-suf)}
+  .wbuilt .wtick{color:var(--correct);font-weight:800;margin-left:4px}
+  .buildhint{font-size:13px;color:var(--wrong);text-align:center;min-height:18px;margin:2px 0 6px;font-weight:600}
+  @media (prefers-reduced-motion:reduce){ .wrow.wrong{animation:none} .wrow{transition:none} }
+  @media (max-width:560px){ .wmean,.wbuilt{min-width:0;flex-basis:100%} .wrow{flex-wrap:wrap} .mbank{position:static} }
 
   /* ---------- study list ---------- */
   .vcard{border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--paper)}
-  .vcard .w{font-family:Georgia,serif;font-size:17.5px;font-weight:700}
+  .vcard .w{font-family:Georgia,serif;font-size:23px;font-weight:700}
+  .vcard .w .mp{color:var(--m-pre)} .vcard .w .mr{color:var(--m-root)} .vcard .w .ms{color:var(--m-suf)}
   .vcard .pos{font-size:12px;color:var(--muted);font-style:italic;margin-left:6px}
   .vcard .meaning{font-size:14px;margin:6px 0;line-height:1.5}
-  .vcard .morph{font-size:12.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line-soft);
+  .vcard .morph{font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line-soft);
                 padding-top:6px;margin-top:6px}
   .vcard .morph b,.vcard .morph i{color:var(--ink)}
-  .vcard .morph code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--accent)}
+  .vcard .morph code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:16px}
+  .vcard .morph code.mp{color:var(--m-pre)} .vcard .morph code.mr{color:var(--m-root)} .vcard .morph code.ms{color:var(--m-suf)}
+  .mlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;margin:0 0 12px;
+           border:1px solid var(--line-soft);border-radius:8px;padding:10px 14px;background:var(--bg)}
+  .mlegend .mp{color:var(--m-pre)} .mlegend .mr{color:var(--m-root)} .mlegend .ms{color:var(--m-suf)}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
   /* ---------- task shell ---------- */
   .prompt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
@@ -306,14 +341,9 @@
     <span class="progress">STEP 1 · WORD LIST</span>
   </div>
   <h2>Ten words you need before the briefing</h2>
-  <p class="muted" style="margin-bottom:14px">Read each one: its meaning, and the <b>morphemes</b> — the prefix, root
-    and suffix — that build that meaning. The word builders in Step 3 use near-miss decoy morphemes. Knowing what each
-    piece <i>means</i> is how you tell <span style="font-style:italic">insomnia</span> from
-    <span style="font-style:italic">hypersomnia</span>, or <span style="font-style:italic">chronotype</span> from
-    <span style="font-style:italic">chromotype</span>.</p>
   <div id="study-list"></div>
   <div class="nextrow noprint">
-    <button class="btn btn-primary" id="markStudiedBtn" type="button">I've read them all — go to the briefing &rarr;</button>
+    <button class="btn btn-primary" id="markStudiedBtn" type="button">I've read them all. Go to the briefing &rarr;</button>
   </div>
 </div>
 
@@ -394,8 +424,8 @@
      slide. A wrong answer SENDS THE STUDENT BACK to that slide with
      a forced re-read dwell, and the question re-queues at the back.
      First attempts are what the report records.
-   STEP 3 · WORD BUILDERS — assemble each word from its morphemes
-     against near-miss decoys. Wrong tiles shake; wrong words loop.
+   STEP 3 · WORD BUILDERS: two boards of five words, one shared bank
+     of morphemes grouped and coloured by type, with near-miss decoys.
    STEP 4 · FIND YOUR TARGET — work back from wake time through
      sleep latency to lights-out, and project the week's sleep debt.
    STEP 5 · SLEEP AUDIT — two harder sections (reading the evidence,
@@ -409,7 +439,7 @@
 const WORDS = [
   { w:"Circadian", pos:"adjective",
     meaning:"Following a cycle of roughly 24 hours.",
-    tiles:[["circa","around, about"],["di","day (Latin dies)"],["-an","relating to"]],
+    tiles:[["circa-","around, about"],["di","day (Latin dies)"],["-an","relating to"]],
     decoys:[["circum-","all the way round"],["-ary","connected with"]],
     note:"Literally <b>around a day</b>. The point of the word is <i>around</i> — the human body clock free-runs slightly longer than 24 hours, which is why it needs a daily reset from light." },
   { w:"Homeostasis", pos:"noun",
@@ -426,12 +456,12 @@ const WORDS = [
     meaning:"Ongoing difficulty falling asleep or staying asleep.",
     tiles:[["in-","not"],["somn","sleep"],["-ia","medical condition"]],
     decoys:[["hyper-","over, too much"],["somat","body"]],
-    note:"<i>In-</i> = not. Change one morpheme and you get the opposite condition: <b>hypersomnia</b> is sleeping too much. <i>Somat-</i> is a different root altogether — it gives <b>somatic</b>, meaning of the body." },
+    note:"<i>In-</i> = not. Change one morpheme and you get the opposite condition: <b>hypersomnia</b> is sleeping too much. <i>Somat</i> is a different root altogether — it gives <b>somatic</b>, meaning of the body." },
   { w:"Latency", pos:"noun",
     meaning:"A delay before something happens. Sleep latency is how long it takes you to fall asleep.",
     tiles:[["lat","to lie hidden"],["-ency","state of"]],
-    decoys:[["later-","side"],["-ition","act of"]],
-    note:"You are lying there and sleep is still hidden. Do not confuse the root with <i>later-</i> (side), which gives <b>lateral</b>. You will record your sleep latency every night this week." },
+    decoys:[["later","side"],["-ition","act of"]],
+    note:"You are lying there and sleep is still hidden. Do not confuse the root with <i>later</i> (side), which gives <b>lateral</b>. You will record your sleep latency every night this week." },
   { w:"Consolidation", pos:"noun",
     meaning:"The process of making something firm, solid and lasting.",
     tiles:[["con-","together"],["solid","firm, whole"],["-ation","process of"]],
@@ -440,8 +470,8 @@ const WORDS = [
   { w:"Chronotype", pos:"noun",
     meaning:"Your natural timing preference — early lark, night owl, or somewhere between.",
     tiles:[["chrono","time"],["type","stamp, kind"]],
-    decoys:[["chrom-","colour"],["-ology","the study of"]],
-    note:"A <b>type</b> defined by <b>time</b>. The decoy is a real trap: <i>chrom-</i> gives <b>chromotype</b>, about colour. One letter, a completely different word." },
+    decoys:[["chromo","colour"],["-ology","the study of"]],
+    note:"A <b>type</b> defined by <b>time</b>. The decoy is a real trap: <i>chromo</i> gives <b>chromotype</b>, about colour. One letter, a completely different word." },
   { w:"Deprivation", pos:"noun",
     meaning:"Having something taken away that you need.",
     tiles:[["de-","away from"],["priv","one's own"],["-ation","process of"]],
@@ -883,7 +913,7 @@ function renderHome(){
       tag:S.checkDone ? `${checkFirstCount()}/${SLIDES.length} FIRST TRY`
         : (S.slidesDone ? "SLIDES SEEN" : "") },
     { t:"Word builders",
-      d:"Assemble each of the ten words from its real morphemes. The tile bank includes near-miss decoys that belong to different words.",
+      d:"Build each word from its parts. Some tiles in the bank belong to other words.",
       done:S.done.build, locked:!S.checkDone, fn:()=>startBuild(),
       tag:S.done.build ? `${buildFirstCount()}/${WORDS.length} CLEAN`
         : (buildCount() ? `${buildCount()}/${WORDS.length}` : "") },
@@ -917,12 +947,30 @@ el("resetAllBtn").addEventListener("click",()=>{
 });
 
 /* ================= STEP 1 · STUDY ================= */
+/* Colour is a taxonomy: prefix / root / suffix, one colour each, legend shown.
+   A tile ending in "-" is a prefix, one starting with "-" is a suffix. */
+function morphClass(t,i){ return t.endsWith("-") ? "mp" : (t.startsWith("-") ? "ms" : "mr"); }
+function colourWord(v){
+  // rebuild the headword from its tiles so each part takes its category colour
+  let out="", rest=v.w;
+  for(const [t] of v.tiles){
+    const piece = t.replace(/-/g,"");
+    const idx = rest.toLowerCase().indexOf(piece.toLowerCase());
+    if(idx===-1){ return esc(v.w); }
+    out += esc(rest.slice(0,idx)) + `<span class="${morphClass(t)}">${esc(rest.slice(idx,idx+piece.length))}</span>`;
+    rest = rest.slice(idx+piece.length);
+  }
+  return out + esc(rest);
+}
 function renderStudy(){
   const wrap = el("study-list"); wrap.innerHTML="";
+  wrap.insertAdjacentHTML("beforeend",
+    `<div class="mlegend"><span class="mp">prefix</span><span class="mr">root</span><span class="ms">suffix</span>
+</div>`);
   WORDS.forEach(v=>{
-    const parts = v.tiles.map(t=>`<code>${esc(t[0])}</code> <i>${esc(t[1])}</i>`).join(" + ");
+    const parts = v.tiles.map(t=>`<code class="${morphClass(t[0])}">${esc(t[0])}</code> <i>${esc(t[1])}</i>`).join(" + ");
     const d=document.createElement("div"); d.className="vcard";
-    d.innerHTML = `<span class="w">${esc(v.w)}</span><span class="pos">${esc(v.pos)}</span>`+
+    d.innerHTML = `<span class="w">${colourWord(v)}</span><span class="pos">${esc(v.pos)}</span>`+
       `<div class="meaning">${esc(v.meaning)}</div>`+
       `<div class="morph">${parts}<br>${v.note}</div>`;
     wrap.appendChild(d);
@@ -1157,84 +1205,138 @@ function finishCheck(){
 }
 
 /* ================= STEP 3 · WORD BUILDERS ================= */
-function buildDots(curW){
-  return `<div class="buildprog">`+WORDS.map(w=>
-    `<span class="bdot${S.buildDone[w.w]?" done":""}${w.w===curW?" now":""}"></span>`).join("")+`</div>`;
-}
+/* Board builder, ported from the Year 7 vocab hub: every definition is on the
+   board at once, one shared bank of morphemes grouped by type, drag a piece
+   into a slot or tap a piece then tap a slot. A finished word ticks off and
+   leaves the board. Pieces are never used up, so a suffix can serve two words.
+   Ten words split into two boards of five so the bank stays readable. */
+const BOARDS = [WORDS.slice(0,5), WORDS.slice(5)];
+const MTYPES = [["prefix","Prefixes"],["root","Roots"],["suffix","Suffixes"]];
+function mtype(p){ return p.endsWith("-") ? "prefix" : (p.startsWith("-") ? "suffix" : "root"); }
+let bctx = { board:0, sel:null };
+
 function startBuild(){
   go("build");
-  const queue = WORDS.filter(w=>!S.buildDone[w.w]);
-  if(!queue.length){ finishBuild(); return; }
-  buildNext(shuffle(queue));
+  const bi = BOARDS.findIndex(b=>b.some(w=>!S.buildDone[w.w]));
+  if(bi === -1){ finishBuild(); return; }
+  renderBoard(bi);
 }
-function buildNext(queue){
+function buildProg(){
   el("build-prog").textContent = `STEP 3 · WORD BUILDERS · built ${buildCount()}/${WORDS.length}`;
-  if(!queue.length){ finishBuild(); return; }
-  const b = queue.shift();
-  renderBuild(b, queue);
 }
-
-function renderBuild(b, queue){
+function renderBoard(bi){
+  bctx = { board:bi, sel:null };
+  const words = BOARDS[bi];
+  const active = shuffle(words.filter(w=>!S.buildDone[w.w]));
+  const need = new Map();
+  words.forEach(w=>w.tiles.forEach(([p,g])=>{ if(!need.has(p)) need.set(p,g); }));
+  const pool = []; const seen = new Set(need.keys());
+  words.forEach(w=>(w.decoys||[]).forEach(([p,g])=>{ if(!seen.has(p)){ seen.add(p); pool.push([p,g]); } }));
+  const bank = [...need.entries()].concat(shuffle(pool).slice(0,3)).map(([p,g])=>({p,g,t:mtype(p)}));
+  const bankHtml = MTYPES.map(([t,lbl])=>{
+    const group = bank.filter(m=>m.t===t);
+    if(!group.length) return "";
+    return `<div class="mgroup"><div class="glabel ${t}">${lbl}</div><div class="mtiles">`+
+      shuffle(group).map(m=>`<button type="button" class="mtile ${m.t}" data-p="${esc(m.p)}" data-t="${m.t}">
+        <span class="mm">${esc(m.p)}</span><span class="gl">${esc(m.g)}</span></button>`).join("")+`</div></div>`;
+  }).join("");
+  const rows = active.map(w=>`<div class="wrow" data-w="${esc(w.w)}">
+      <div class="wmean"><span class="pos">${esc(w.pos)}</span>: ${esc(w.meaning)}</div>
+      <div class="wslots">${w.tiles.map((_,i)=>(i?`<span class="wjoin">+</span>`:"")+
+        `<button type="button" class="wslot" data-i="${i}" aria-label="slot ${i+1}"><span class="ph">drop</span></button>`).join("")}</div>
+      <div class="wbuilt"></div></div>`).join("");
+  el("build-body").innerHTML =
+    `<div class="boardhead">
+       <h2>Build the words${BOARDS.length>1?` · board ${bi+1} of ${BOARDS.length}`:""}</h2>
+       <div class="mlegend"><span class="mp">prefix</span><span class="mr">root</span><span class="ms">suffix</span></div>
+     </div>
+     <div class="mbank">${bankHtml}</div>
+     <div class="buildhint" id="buildhint" aria-live="polite"></div>
+     <div class="wtable" id="wtable">${rows}</div>`;
+  buildProg();
   const body = el("build-body");
-  const bank = shuffle(b.tiles.concat(b.decoys));
-  let pos = 0;
-  let clean = true;
-
-  body.innerHTML =
-    buildDots(b.w)+
-    `<p class="prompt">Build the word from its morphemes</p>
-     <p class="buildword">${esc(b.meaning)}</p>
-     <p class="muted" style="text-align:center;margin-bottom:6px">${esc(b.pos)} · ${b.tiles.length} morpheme${b.tiles.length===1?"":"s"} · the bank contains decoys that belong to other words</p>
-     <div class="slots" id="slots">${b.tiles.map((_,i)=>`<div class="slot" id="slot${i}">${i+1}</div>`).join("")}</div>
-     <div class="bank" id="bank"></div>
-     <div class="glosses" id="glosses"></div>
-     <div class="reveal" id="reveal"></div>
-     <div class="nextrow noprint" id="nextrow"></div>`;
-
-  const bankEl = qb("#bank");
-  bank.forEach(t=>{
-    const btn=document.createElement("button");
-    btn.type="button"; btn.className="tile"; btn.textContent=t[0];
-    btn.title = t[1];
-    btn.addEventListener("click",()=>{
-      if(pos >= b.tiles.length) return;
-      if(t[0] === b.tiles[pos][0]){
-        const slot = qb("#slot"+pos);
-        slot.textContent = t[0];
-        slot.classList.add("filled");
-        btn.disabled = true;
-        const g = qb("#glosses");
-        g.innerHTML += `<div><b>${esc(t[0])}</b> — ${esc(t[1])}</div>`;
-        pos++;
-        if(pos === b.tiles.length) revealBuild(b, queue, clean);
-      } else {
-        clean = false;
-        btn.classList.add("shake");
-        setTimeout(()=>btn.classList.remove("shake"),320);
-        const g = qb("#glosses");
-        if(!g.dataset.warned){
-          g.dataset.warned = "1";
-          g.innerHTML = `<div style="color:var(--wrong)"><b>Not that piece.</b> Morphemes go in order: what comes first in the word?</div>` + g.innerHTML;
-        }
-      }
+  body.querySelectorAll(".mtile").forEach(tile=>{
+    const info = { p:tile.dataset.p, t:tile.dataset.t };
+    tile.addEventListener("pointerdown", e=>{ if(e.button===0) dragTile(e, tile, info); });
+    tile.addEventListener("click", e=>{ if(e.detail===0) toggleSel(info); });   // keyboard
+  });
+  body.querySelectorAll(".wslot").forEach(slot=>{
+    slot.addEventListener("click", ()=>{
+      if(slot.dataset.p){ clearSlot(slot); return; }
+      if(bctx.sel){ const s=bctx.sel; toggleSel(null); fillSlot(slot, s); }
     });
-    bankEl.appendChild(btn);
   });
 }
-
-function revealBuild(b, queue, clean){
-  if(S.buildFirst[b.w]===undefined) S.buildFirst[b.w] = clean;
-  S.buildDone[b.w] = true; save();
-  const r = qb("#reveal");
-  r.className = "reveal show";
-  r.innerHTML = `<b style="font-family:Georgia,serif;font-size:17px">${esc(b.w)}</b><br>${b.note}`;
-  const nextrow = qb("#nextrow");
-  const btn=document.createElement("button");
-  btn.type="button"; btn.className="btn btn-primary";
-  btn.textContent = queue.length ? "Next word →" : "Finish →";
-  btn.addEventListener("click",()=>buildNext(queue));
-  nextrow.appendChild(btn);
-  el("build-prog").textContent = `STEP 3 · WORD BUILDERS · built ${buildCount()}/${WORDS.length}`;
+function toggleSel(info){
+  const same = info && bctx.sel && bctx.sel.p===info.p;
+  bctx.sel = same ? null : info;
+  el("build-body").querySelectorAll(".mtile").forEach(t=>t.classList.toggle("sel", !!bctx.sel && t.dataset.p===bctx.sel.p));
+}
+function dragTile(e, tile, info){
+  e.preventDefault();
+  const sx=e.clientX, sy=e.clientY; let moved=false, ghost=null;
+  try{ tile.setPointerCapture(e.pointerId); }catch(_){}
+  const slotAt = ev=>{ const n=document.elementFromPoint(ev.clientX, ev.clientY); return n ? n.closest("#build-body .wslot") : null; };
+  const clearOver = ()=>el("build-body").querySelectorAll(".wslot.over").forEach(s=>s.classList.remove("over"));
+  function mv(ev){
+    if(!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy) > 6){
+      moved=true; tile.classList.add("dragging");
+      ghost=document.createElement("div"); ghost.className="drag-ghost mtile "+info.t;
+      ghost.innerHTML=tile.innerHTML; document.body.appendChild(ghost);
+    }
+    if(moved){ ghost.style.left=ev.clientX+"px"; ghost.style.top=ev.clientY+"px";
+      clearOver(); const s=slotAt(ev); if(s && !s.dataset.p) s.classList.add("over"); }
+  }
+  function up(ev){
+    tile.removeEventListener("pointermove", mv); tile.removeEventListener("pointerup", up);
+    try{ tile.releasePointerCapture(e.pointerId); }catch(_){}
+    if(moved){
+      tile.classList.remove("dragging"); ghost.remove(); clearOver();
+      const s=slotAt(ev); if(s && !s.dataset.p) fillSlot(s, info);
+    } else toggleSel(info);
+  }
+  tile.addEventListener("pointermove", mv); tile.addEventListener("pointerup", up);
+}
+function fillSlot(slot, info){
+  slot.dataset.p = info.p;
+  slot.className = "wslot filled "+info.t;
+  slot.innerHTML = `<span class="mm">${esc(info.p)}</span>`;
+  checkRow(slot.closest(".wrow"));
+}
+function clearSlot(slot){
+  delete slot.dataset.p;
+  slot.className = "wslot";
+  slot.innerHTML = `<span class="ph">drop</span>`;
+  el("buildhint").textContent = "";
+}
+function checkRow(row){
+  const w = WORDS.find(x=>x.w===row.dataset.w);
+  const slots = [...row.querySelectorAll(".wslot")];
+  if(slots.some(s=>!s.dataset.p)) return;
+  const placed = slots.map(s=>s.dataset.p), answer = w.tiles.map(t=>t[0]);
+  const hint = el("buildhint");
+  if(placed.every((p,i)=>p===answer[i])){
+    hint.textContent = "";
+    if(S.buildFirst[w.w]===undefined) S.buildFirst[w.w] = true;
+    S.buildDone[w.w] = true; save(); buildProg();
+    row.classList.add("done");
+    row.querySelector(".wbuilt").innerHTML = `<span class="wname">${colourWord(w)}</span> <span class="wtick">&#10003;</span>`;
+    setTimeout(()=>{ row.classList.add("gone");
+      setTimeout(()=>{ row.remove();
+        if(!document.querySelector("#wtable .wrow")){
+          const next = BOARDS.findIndex(b=>b.some(x=>!S.buildDone[x.w]));
+          next === -1 ? finishBuild() : renderBoard(next);
+        }
+      }, 300);
+    }, 900);
+  } else {
+    if(S.buildFirst[w.w]===undefined){ S.buildFirst[w.w] = false; save(); }
+    row.classList.add("wrong"); setTimeout(()=>row.classList.remove("wrong"), 320);
+    const sameSet = [...placed].sort().join("~")===[...answer].sort().join("~");
+    hint.innerHTML = sameSet
+      ? "Right pieces, wrong order. Prefix, then root, then suffix. Tap a slot to send its piece back."
+      : "Not a match yet. Reread the meaning. Tap a slot to send its piece back.";
+  }
 }
 
 function finishBuild(){
@@ -1244,9 +1346,7 @@ function finishBuild(){
   const cls = pct>=80?"good":(pct>=60?"mid":"low");
   el("build-body").innerHTML =
     `<div class="sumbox"><div class="big ${cls}">${cleanN}/${WORDS.length}</div>
-      <p class="muted">words built with no wrong tile on the first pass · ${pct}%</p>
-      <p class="muted" style="margin-top:8px">All ten words are now assembled. The decoy morphemes you rejected
-        belong to real words — <i>hypersomnia</i>, <i>somatic</i>, <i>chromotype</i>, <i>lateral</i>, <i>dormitory</i>.</p></div>
+      <p class="muted">words built right the first time they were filled · ${pct}%</p></div>
      <div class="nextrow noprint">
        <button class="btn btn-ghost" id="bHome" type="button">Home</button>
        <button class="btn btn-primary" id="toTarget" type="button">Find your target →</button>
@@ -1541,8 +1641,8 @@ function renderReport(){
 
   if(buildCount()){
     rows.push(`<tr><td>Word builders</td><td class="score">${buildFirstCount()}/${WORDS.length}</td>
-      <td>${S.done.build?"Complete":"NOT FINISHED — "+buildCount()+" of "+WORDS.length+" built"}
-      · built with no wrong tile on the first pass</td></tr>`);
+      <td>${S.done.build?"Complete":"NOT FINISHED: "+buildCount()+" of "+WORDS.length+" built"}
+      · built right the first time each word was filled</td></tr>`);
   } else {
     rows.push(`<tr><td>Word builders</td><td class="nf">not started</td><td class="nf">—</td></tr>`);
   }
@@ -1659,7 +1759,7 @@ function renderReport(){
            <li><b>5 min · Step 1.</b> Students read the word list. It is a read-gate: the briefing stays locked until they mark it read.</li>
            <li><b>20 min · Step 2 slides.</b> Hit <i>Present mode</i> and drive the nine slides from the front. Arrow keys work; Esc exits. Slides 4, 5, 7 and 9 are the ones worth pausing on.</li>
            <li><b>15 min · Step 2 checkpoints.</b> Students work through nine questions on their own devices. A wrong answer reprints the slide with an eight-second forced re-read and re-queues the question, so nobody guesses their way through. The report counts send-backs.</li>
-           <li><b>10 min · Step 3.</b> Word builders. The tile bank carries decoy morphemes from real neighbouring words, so guessing by shape fails.</li>
+           <li><b>10 min · Step 3.</b> Word builders. Two boards of five words. Every meaning is on the board at once and one bank serves them all, coloured by prefix, root and suffix. The bank also carries decoy morphemes from real neighbouring words, so guessing by shape fails. A wrong build is never wiped: the student sends pieces back and tries again, and the report counts first fills only.</li>
            <li><b>5 min · Step 4.</b> Each student calculates their own lights-out time and sees their projected weekly debt.</li>
            <li><b>20 min · Step 5.</b> The audit. Under 80% on a section triggers a reteach and a parallel question set; both scores appear on the report.</li>
            <li><b>Homework.</b> Print the report page — the diary sheet prints on its own page. Seven nights on paper, brought back next session.</li>
